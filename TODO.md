@@ -6,7 +6,7 @@ Priorytety: **P1** — wpływa na zlecenia/wizerunek, **P2** — warto, **P3** �
 ## Decyzje do podjęcia z właścicielem
 - [x] **Sposób wdrażania:** Git Updater, repozytorium `atelier`, publiczne (2026-12-07). Nagłówki w 1.9.4.
 - [ ] Właściciel: wgrać ręcznie 1.9.4, zainstalować Git Updater, potwierdzić, że widzi motyw „Atelier” (`docs/DEPLOYMENT.md`).
-- [ ] Hasło aplikacji dla istniejącego konta **Redaktor** — zapisać wyłącznie w formularzu sekretów środowiska (host `dawidbednarczyk.pl`), potem przetestować odczyt przez REST.
+- [x] Zdalna edycja treści przez konto Redaktor: **nie działa** (401, prawdopodobnie zapora BitNinja gubi nagłówek `Authorization`); właściciel edytuje treści sam — `docs/DEPLOYMENT.md`.
 - [ ] Informacje o hostingu (PHP/WP, wtyczki, cache, SMTP, kopie, staging) — uzupełnić `docs/DEPLOYMENT.md`.
 
 ## P1

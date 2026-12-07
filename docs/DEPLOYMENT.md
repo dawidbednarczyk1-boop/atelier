@@ -46,13 +46,20 @@ wymusić sprawdzenie) → właściciel klika „Aktualizuj”.
 **Status (2026-12-07):** nagłówki dodane w 1.9.4; instalacja wtyczki i pierwsza aktualizacja przez nią **niezweryfikowane**
 (środowisko testowe nie miało pobranej wtyczki ani dostępu do produkcji).
 
-## Zdalna edycja treści (planowana)
-- Użytkownik z rolą **Redaktor** istnieje (2026-12-07). Właściciel tworzy dla niego **Hasło aplikacji** (Profil → Hasła aplikacji).
-- Hasło zapisuje się wyłącznie w bezpiecznym formularzu środowiska Claude Code (network secret dla hosta
-  `dawidbednarczyk.pl`, Basic auth) — nigdy w czacie ani w repozytorium.
-- Zakres: REST API WordPressa (`/wp-json/wp/v2/pages`, `posts`, `historia`, `sesja`, `usluga`, `opinia`, `pytanie`
-  — typy treści mają `show_in_rest`). **Ustawienia motywu (`atelier_settings`) nie są dostępne przez REST.**
-- Rola Redaktor nie zmieni ustawień motywu ani wtyczek — to celowe ograniczenie.
+## Zdalna edycja treści — NIE DZIAŁA (stan 2026-12-07)
+Próba połączenia przez REST API z kontem **Redaktor** i hasłem aplikacji zakończyła się niepowodzeniem:
+- `GET /wp-json/wp/v2/users/me` → **401 `rest_not_logged_in`** przy trzech różnych zestawach poświadczeń
+  (przy złych danych WordPress zwróciłby inny kod, np. `incorrect_password`).
+- Wniosek (niezweryfikowany): nagłówek `Authorization` nie dociera do PHP — przed stroną stoi zapora **BitNinja WAF**
+  (`Server: BitNinja-WafPro`); na stronie jest też Limit Login Attempts Reloaded (`llar/v1`).
+- Hasła aplikacji są na stronie włączone (indeks REST je ogłasza), publiczne odczyty działają, typy treści motywu
+  (`historia`, `sesja`, `usluga`, `opinia`, `pytanie`) są widoczne w REST.
+- **Decyzja właściciela: treści w bazie (strony, opinie, historie) edytuje sam w kokpicie.** Kod motywu zmienia Claude
+  przez GitHub + Git Updater, bez żadnych poświadczeń do strony.
+- Poświadczenia mogły zostać zapisane w środowisku sesji Claude (network secret dla `dawidbednarczyk.pl`);
+  właściciel może unieważnić hasła aplikacji: Użytkownicy → Edytuj użytkownika → Hasła aplikacji → Unieważnij.
+- Gdyby hosting kiedyś naprawił przekazywanie nagłówka (prośba: „przekazywać `Authorization` do PHP, sprawdzić BitNinja”),
+  ponowić test odczytu `users/me`. `atelier_settings` i tak nie jest dostępne przez REST (osobny endpoint — `TODO.md`).
 
 ## Lokalne środowisko testowe (sprawdzone)
 ```bash
