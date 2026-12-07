@@ -873,35 +873,22 @@ body.has-overlay-header .atelier-site-header:not(.is-scrolled) {
 
 /* ---------- Baner cookies ---------- */
 
-/* Kompaktowy, w prawym dolnym rogu — nie zasłania tytułu ani przycisku ekranu powitalnego (lewa strona). */
 .atelier-consent {
-	position: fixed; z-index: 1000; right: clamp(.75rem, 2vw, 1.5rem); bottom: clamp(.75rem, 2vw, 1.5rem);
-	width: min(400px, calc(100vw - 1.5rem)); max-height: calc(100svh - 1.5rem); overflow-y: auto;
-	background: var(--a-bg-3); border: 1px solid var(--a-line); box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
+	position: fixed; z-index: 1000; left: clamp(.75rem, 2vw, 1.5rem); right: clamp(.75rem, 2vw, 1.5rem); bottom: clamp(.75rem, 2vw, 1.5rem);
+	max-width: 600px; background: var(--a-bg-3); border: 1px solid var(--a-line); box-shadow: 0 30px 80px rgba(0, 0, 0, .5);
 	animation: atelier-fade-up .7s var(--a-ease-out);
 }
 .atelier-consent[hidden] { display: none; }
-.atelier-consent__inner { padding: 1.25rem 1.4rem; }
-.atelier-consent__title { font-family: var(--a-serif); font-size: 1.25rem; font-weight: 400; margin: 0 0 .35rem; line-height: 1.2; }
-.atelier-consent__text { font-size: .82rem; color: var(--a-muted); margin: 0 0 1rem; line-height: 1.55; }
+.atelier-consent__inner { padding: clamp(1.25rem, 3vw, 2rem); }
+.atelier-consent__title { font-family: var(--a-serif); font-size: 1.6rem; font-weight: 400; margin: 0 0 .5rem; }
+.atelier-consent__text { font-size: .9rem; color: var(--a-muted); margin: 0 0 1.25rem; line-height: 1.6; }
 .atelier-consent__text a { color: var(--a-text); }
-.atelier-consent__prefs fieldset { border: 0; padding: 0; margin: 0 0 1rem; display: grid; gap: .6rem; }
-.atelier-consent__prefs label { display: flex; gap: .65rem; align-items: flex-start; font-size: .82rem; color: var(--a-muted); cursor: pointer; }
+.atelier-consent__prefs fieldset { border: 0; padding: 0; margin: 0 0 1.25rem; display: grid; gap: .75rem; }
+.atelier-consent__prefs label { display: flex; gap: .75rem; align-items: flex-start; font-size: .88rem; color: var(--a-muted); cursor: pointer; }
 .atelier-consent__prefs input { accent-color: var(--wp--preset--color--accent); margin-top: .3rem; }
 .atelier-consent__prefs strong { color: var(--a-text); font-weight: 500; }
-.atelier-consent__actions { display: flex; flex-wrap: wrap; gap: .5rem; }
-.atelier-consent__actions .atelier-btn { flex: 1 1 auto; padding: .75rem .9rem; letter-spacing: .16em; }
-.atelier-consent__actions [data-consent-action="accept"], .atelier-consent__actions [data-consent-action="save"] { flex-basis: 100%; }
-/* Telefon: niski pasek przy dolnej krawędzi na całą szerokość. */
-@media (max-width: 599px) {
-	.atelier-consent { left: 0; right: 0; bottom: 0; width: auto; max-height: 70svh; border-width: 1px 0 0; padding-bottom: env(safe-area-inset-bottom); }
-	.atelier-consent__inner { padding: 1rem 1.1rem; }
-	.atelier-consent__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
-	.atelier-consent__text { font-size: .8rem; margin-bottom: .8rem; line-height: 1.5; }
-	.atelier-consent__actions { flex-wrap: nowrap; gap: .4rem; }
-	.atelier-consent__actions .atelier-btn { flex: 1 1 auto; padding: .75rem .5rem; letter-spacing: .08em; font-size: .62rem; }
-	.atelier-consent__actions [data-consent-action="accept"], .atelier-consent__actions [data-consent-action="save"] { flex-basis: auto; }
-}
+.atelier-consent__actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.atelier-consent__actions .atelier-btn { flex: 1 1 auto; }
 
 /* ---------- Lightbox ---------- */
 

@@ -24,7 +24,6 @@
 | 1.9.2 | Naprawa: warstwa przyciemnienia nad treścią okładki blokowała kliknięcia (błąd z 1.9.0) |
 | 1.9.3 | SEO: pola SEO strony Blog, H2 dla usług na stronie Oferta, preload czcionki z polskimi znakami, „Strona główna” w menu (nowe instalacje) |
 | 1.9.4 | Nagłówki Git Updater (`GitHub Theme URI`, `Primary Branch: main`) — bez zmian w działaniu |
-| 1.9.5 | Baner cookies: kompaktowy, w prawym dolnym rogu (komputer) i niski pasek u dołu (telefon) — nie zasłania tytułu i przycisku ekranu powitalnego |
 
 ## Ostatni audyt (wersja 1.9.3, czysta instalacja z treściami demo)
 - Składnia: 40 plików PHP, 4 JS (bez vendor), `theme.json` — bez błędów. `debug.log` motywu pusty.
@@ -34,7 +33,7 @@
   wydajność komputer 94–100, telefon 67–83; CLS 0–0,034.
 
 ## Obserwacje z produkcji (przegląd 2026-12-07, tylko odczyt)
-- Baner cookies przy pierwszej wizycie zasłania podtytuł i przycisk ekranu powitalnego (desktop, lewy dół). **Naprawione w 1.9.5.**
+- Baner cookies przy pierwszej wizycie zasłania podtytuł i przycisk ekranu powitalnego (desktop, lewy dół).
 - Te same zdjęcia pojawiają się 3× na stronie głównej; Beata & Paweł oraz Marta & Dawid są w dwóch sekcjach.
 - H1 „Historie, które zostają na zawsze.” bez frazy „fotograf ślubny Koszalin” i bez twardego faktu.
 - Długa nazwa witryny w nagłówku; menu nadal „START” (instalacja sprzed 1.9.3).
