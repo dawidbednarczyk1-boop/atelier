@@ -5,7 +5,7 @@ Kolejność ładowania: `functions.php` (`$atelier_modules`). Każdy plik ma nag
 | Moduł (`inc/`) | Odpowiada za |
 |---|---|
 | `helpers.php` | `atelier_option()`, `atelier_default_settings()` (wszystkie klucze ustawień), rodzaje sesji, URL kontaktu (`?rodzaj=`), ikony SVG, formatowanie dat, wykrywanie wtyczek SEO |
-| `setup.php` | wsparcie motywu, rozmiary zdjęć (`atelier-s` 640, `-m` 1024, `-l` 1600, `-xl` 2200, `-portrait` 900×1200 crop), próg 2560 px, jakość, konwersja do WebP/AVIF, ładowanie CSS/JS, wczesny `<head>` (klasy `js`/`atelier-protect`, preload 2 czcionek, View Transitions), klasa `has-overlay-header`, auto-ALT przy wgrywaniu, ograniczenie typów plików dla nie-adminów |
+| `setup.php` | wsparcie motywu, rozmiary zdjęć (`atelier-s` 640, `-m` 1024, `-l` 1600, `-xl` 2200, `-portrait` 900×1200 crop), próg 2560 px, jakość, konwersja do WebP/AVIF, ładowanie CSS/JS, wczesny `<head>` (klasy `js`/`atelier-protect`, preload 2 czcionek, View Transitions), klasa `has-overlay-header`, auto-ALT przy wgrywaniu, ograniczenie typów plików dla nie-adminów; przyklejony przycisk „Zapytaj o termin” na telefonie (`atelier_sticky_cta`, opcja `sticky_cta`; widoczność: `initStickyCta()` w `main.js`) |
 | `post-types.php` | typy treści i taksonomia, przypisanie historii do kategorii, ukrywanie galerii prywatnych/z hasłem w archiwach i wyszukiwarce, kolumny w kokpicie |
 | `meta-fields.php` | grupy pól (szczegóły realizacji, wygląd galerii, cena usługi, opinia, FAQ) — jeden mechanizm renderu i zapisu, rejestracja meta w REST |
 | `gallery-options.php` | 8 stylów galerii + opcje (kolumny, odstępy, proporcje, efekt hover, lightbox, podpisy); rozstrzyganie: historia → ustawienie globalne → domyślne |
@@ -22,7 +22,7 @@ Kolejność ładowania: `functions.php` (`$atelier_modules`). Każdy plik ma nag
 | `seo.php` | panel SEO, tytuł/opis/robots/canonical/Open Graph/Twitter, JSON-LD (WebSite, LocalBusiness+ProfessionalService, WebPage, ImageGallery, BlogPosting, Service, BreadcrumbList), strona Blog z własnymi polami SEO, filtry sitemapy; wyłącza się przy Yoast/Rank Math/SEOPress/AIOSEO/TSF |
 | `consent.php` | baner zgód (tylko gdy są cookies opcjonalne: GA4, Instagram, skrypty partnerów), shortcode `[atelier_cookie_settings]` |
 | `patterns.php` | kategorie wzorców, `atelier_pattern_content()`, `atelier_demo_img()`, `[atelier_year]` |
-| `activation.php` | pierwsza aktywacja: permalinki, kategorie, strony z wzorców, menu (`wp_navigation`), komunikat powitalny |
+| `activation.php` | pierwsza aktywacja: permalinki, kategorie, strony z wzorców, menu (`wp_navigation`), komunikat powitalny (jednorazowy, tylko po pierwszej instalacji — opcja `atelier_welcome_pending`) |
 | `demo-import.php` | import/usunięcie treści demo (16 obrazów, 4 historie, 5 realizacji, 6 usług, 3 opinie, 6 FAQ, 5 wpisów) |
 | `layout-setup.php` | „Układ strony”: wdrożenie układu Atelier na stronie z istniejącymi treściami (zostaw / wstaw z kopią / nowa strona), wyłączanie kreatorów (Elementor, Divi…), menu, pełne cofnięcie |
 

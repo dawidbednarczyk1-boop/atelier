@@ -35,6 +35,7 @@ function atelier_settings_schema() {
 				'area_served'   => array( 'textarea', __( 'Obszar działania (każdy w nowej linii)', 'atelier' ), __( 'Dla lokalnego SEO, np. Koszalin, Kołobrzeg, Mielno, zachodniopomorskie.', 'atelier' ) ),
 				'price_range'   => array( 'text', __( 'Przedział cenowy (Schema.org)', 'atelier' ), __( 'Np. „$$” lub „4000–9000 PLN”. Opcjonalnie.', 'atelier' ) ),
 				'cta_label'     => array( 'text', __( 'Tekst przycisku w menu', 'atelier' ) ),
+				'sticky_cta'    => array( 'checkbox', __( 'Przyklejony przycisk na telefonie', 'atelier' ), __( 'Na telefonie, po przewinięciu pierwszego ekranu, u dołu pojawia się przycisk z tekstem jak wyżej, prowadzący do formularza. Chowa się przy formularzu, w stopce i na stronie kontaktowej.', 'atelier' ) ),
 				'contact_page'  => array( 'select', __( 'Strona kontaktowa', 'atelier' ), '', $pages ),
 				'privacy_page'  => array( 'select', __( 'Polityka prywatności', 'atelier' ), '', $pages ),
 			),

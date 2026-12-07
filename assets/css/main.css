@@ -73,7 +73,7 @@ p { text-wrap: pretty; }
 .atelier-eyebrow,
 .is-style-atelier-eyebrow {
 	font-family: var(--a-sans);
-	font-size: .7rem !important;
+	font-size: .78rem !important;
 	font-weight: 500;
 	font-style: normal;
 	letter-spacing: .28em;
@@ -91,7 +91,7 @@ p { text-wrap: pretty; }
 .atelier-eyebrow a { color: inherit; text-decoration: none; }
 .atelier-eyebrow a:hover { color: var(--a-text); }
 
-.atelier-lead { font-weight: 300; line-height: 1.6; }
+.atelier-lead { font-weight: 400; line-height: 1.6; }
 .atelier-page-header .atelier-lead { margin-inline: auto; max-width: 42rem; }
 
 .atelier-icon { display: inline-block; vertical-align: middle; flex: none; }
@@ -104,7 +104,7 @@ p { text-wrap: pretty; }
 	align-items: center;
 	gap: .75rem;
 	font-family: var(--a-sans);
-	font-size: .72rem;
+	font-size: .78rem;
 	font-weight: 500;
 	letter-spacing: .22em;
 	text-transform: uppercase;
@@ -168,7 +168,7 @@ p { text-wrap: pretty; }
 	background-size: 100% 100%;
 	color: var(--a-bg);
 }
-.atelier-btn--small { padding: .85rem 1.3rem; font-size: .66rem; }
+.atelier-btn--small { padding: .85rem 1.3rem; font-size: .7rem; }
 .atelier-btn--light { color: #fff; border-color: rgba(255, 255, 255, .7); background-image: linear-gradient(#fff, #fff); }
 .atelier-btn--light:hover, .atelier-btn--light:focus-visible { color: #111; border-color: #fff; }
 .atelier-btn--solid,
@@ -184,7 +184,7 @@ p { text-wrap: pretty; }
 
 .is-style-atelier-cta .wp-block-button__link {
 	padding: .85rem 1.35rem;
-	font-size: .65rem;
+	font-size: .7rem;
 	letter-spacing: .2em;
 	border-color: rgba(201, 177, 138, .65);
 	white-space: nowrap;
@@ -277,7 +277,7 @@ body.has-overlay-header .atelier-site-header:not(.is-scrolled) {
 @media (max-width: 599px) {
 	.atelier-header__brand .wp-block-site-title { font-size: 1.35rem !important; }
 	.atelier-header .wp-block-site-logo img { max-height: 40px; }
-	.is-style-atelier-cta .wp-block-button__link { padding: .7rem .9rem; font-size: .58rem; letter-spacing: .14em; }
+	.is-style-atelier-cta .wp-block-button__link { padding: .7rem .9rem; font-size: .64rem; letter-spacing: .1em; }
 	.atelier-header__nav { gap: .9rem; }
 }
 @media (max-width: 380px) { .atelier-header__cta { display: none; } }
@@ -335,7 +335,7 @@ body.has-overlay-header .atelier-site-header:not(.is-scrolled) {
 .atelier-hero__title em { color: #e9dcc5; }
 .atelier-hero__sub {
 	font-size: clamp(1rem, 1.4vw, 1.2rem);
-	font-weight: 300;
+	font-weight: 400;
 	letter-spacing: .01em;
 	color: rgba(255, 255, 255, .85);
 	max-width: 38rem;
@@ -369,7 +369,7 @@ body.has-overlay-header .atelier-site-header:not(.is-scrolled) {
 .atelier-hero__scroll {
 	position: absolute; z-index: 3; left: 50%; bottom: 1.5rem; transform: translateX(-50%);
 	display: flex; flex-direction: column; align-items: center; gap: .75rem;
-	color: rgba(255, 255, 255, .75); text-decoration: none; font-size: .62rem; letter-spacing: .3em; text-transform: uppercase;
+	color: rgba(255, 255, 255, .75); text-decoration: none; font-size: .7rem; letter-spacing: .3em; text-transform: uppercase;
 }
 .atelier-hero__scroll::after { content: ""; width: 1px; height: 46px; background: linear-gradient(to bottom, rgba(255, 255, 255, .8), rgba(255, 255, 255, 0)); transform-origin: top; }
 .atelier-hero__scroll:hover { color: #fff; }
@@ -411,7 +411,7 @@ body.has-overlay-header .atelier-site-header:not(.is-scrolled) {
 	content: "“"; display: block; font-family: var(--a-serif); font-size: 6rem; line-height: .6; color: var(--a-accent); margin-bottom: 1rem; text-align: center;
 }
 .wp-block-pullquote cite {
-	display: block; margin-top: 2rem; font-family: var(--a-sans); font-style: normal; font-size: .7rem; letter-spacing: .28em; text-transform: uppercase; color: var(--a-accent);
+	display: block; margin-top: 2rem; font-family: var(--a-sans); font-style: normal; font-size: .78rem; letter-spacing: .28em; text-transform: uppercase; color: var(--a-accent);
 }
 .wp-block-cover.atelier-quote-cover .wp-block-cover__image-background,
 .wp-block-cover.atelier-cta .wp-block-cover__image-background { transform: scale(1.08); transition: transform 1.6s linear; }
@@ -448,7 +448,7 @@ body.has-overlay-header .atelier-site-header:not(.is-scrolled) {
 .atelier-story-card:hover .atelier-story-card__media img { transform: scale(1.045); }
 .atelier-story-card__body { padding-top: 1.5rem; }
 .atelier-story-card__meta {
-	font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: var(--a-muted);
+	font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--a-muted);
 	margin: 0 0 .9rem; display: flex; flex-wrap: wrap; gap: .25rem .5rem; align-items: center;
 }
 .atelier-story-card__cat { color: var(--a-accent); margin-right: .75rem; }
@@ -488,13 +488,13 @@ body.has-overlay-header .atelier-site-header:not(.is-scrolled) {
 .atelier-story-item__title { font-size: clamp(2.25rem, 4vw, 3.75rem); margin: .5rem 0 1rem; }
 .atelier-story-item__title a { text-decoration: none; }
 .atelier-story-item .wp-block-post-excerpt__excerpt { color: var(--a-muted); }
-.atelier-story-item .wp-block-post-excerpt__more-link { display: inline-flex; margin-top: 1rem; font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--a-accent); padding-bottom: .35rem; }
+.atelier-story-item .wp-block-post-excerpt__more-link { display: inline-flex; margin-top: 1rem; font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--a-accent); padding-bottom: .35rem; }
 @media (min-width: 900px) {
 	.atelier-story-item { grid-template-columns: 7fr 5fr; gap: clamp(2rem, 5vw, 5rem); }
 	.atelier-story-list__grid > li:nth-child(even) .atelier-story-item { grid-template-columns: 5fr 7fr; }
 	.atelier-story-list__grid > li:nth-child(even) .atelier-story-item__media { order: 2; }
 }
-.atelier-story-meta { font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: var(--a-muted); margin: 0; }
+.atelier-story-meta { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--a-muted); margin: 0; }
 
 /* ---------- Portfolio ---------- */
 
@@ -503,7 +503,7 @@ body.has-overlay-header .atelier-site-header:not(.is-scrolled) {
 .atelier-filter ul { display: flex; justify-content: center; gap: .5rem clamp(1rem, 2.5vw, 2.25rem); list-style: none; margin: 0; padding: 0 0 .5rem; min-width: max-content; }
 @media (max-width: 781px) { .atelier-filter ul { justify-content: flex-start; padding-inline: 2px; } }
 .atelier-filter a {
-	display: inline-block; padding: .5rem 0; font-size: .7rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase;
+	display: inline-block; padding: .5rem 0; font-size: .78rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase;
 	text-decoration: none; color: var(--a-muted); position: relative; transition: color .3s;
 }
 .atelier-filter a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--a-accent); transform: scaleX(0); transition: transform .5s var(--a-ease-out); }
@@ -524,10 +524,10 @@ body.has-overlay-header .atelier-site-header:not(.is-scrolled) {
 	background: linear-gradient(to top, rgba(0, 0, 0, .72), rgba(0, 0, 0, 0) 55%);
 	opacity: 0; transition: opacity .6s var(--a-ease);
 }
-.atelier-tile__cat { font-size: .62rem; letter-spacing: .24em; text-transform: uppercase; color: #e9dcc5; transform: translateY(12px); transition: transform .7s var(--a-ease-out); }
+.atelier-tile__cat { font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: #e9dcc5; transform: translateY(12px); transition: transform .7s var(--a-ease-out); }
 .atelier-tile__title { font-family: var(--a-serif); font-size: clamp(1.6rem, 2.2vw, 2.2rem); font-weight: 300; line-height: 1.05; transform: translateY(16px); transition: transform .7s .05s var(--a-ease-out); }
 .atelier-tile__title .atelier-amp { color: #e9dcc5; }
-.atelier-tile__meta { font-size: .72rem; color: rgba(255, 255, 255, .75); transform: translateY(16px); transition: transform .7s .1s var(--a-ease-out); }
+.atelier-tile__meta { font-size: .8rem; color: rgba(255, 255, 255, .75); transform: translateY(16px); transition: transform .7s .1s var(--a-ease-out); }
 .atelier-tile__link:hover img, .atelier-tile__link:focus-visible img { transform: scale(1.04); }
 .atelier-tile__link:hover .atelier-tile__overlay, .atelier-tile__link:focus-visible .atelier-tile__overlay { opacity: 1; }
 .atelier-tile__link:hover :is(.atelier-tile__cat, .atelier-tile__title, .atelier-tile__meta),
@@ -545,13 +545,13 @@ body.has-overlay-header .atelier-site-header:not(.is-scrolled) {
 .atelier-term-card .wp-block-post-title, .atelier-post-card .wp-block-post-title { margin: .5rem 0 .75rem; font-weight: 300; }
 .atelier-term-card .wp-block-post-title a, .atelier-post-card .wp-block-post-title a { text-decoration: none; }
 .atelier-post-card .wp-block-post-excerpt { color: var(--a-muted); font-size: .96rem; }
-.atelier-post-card__meta { gap: .5rem 1.25rem; font-size: .66rem; }
+.atelier-post-card__meta { gap: .5rem 1.25rem; font-size: .75rem; }
 .atelier-post-card__meta .wp-block-post-terms a { color: var(--a-accent); text-decoration: none; }
 .atelier-cat-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.75rem; list-style: none; padding: 0; margin-top: 2rem !important; }
-.atelier-cat-nav a { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; color: var(--a-muted); }
+.atelier-cat-nav a { font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; color: var(--a-muted); }
 .atelier-cat-nav a:hover { color: var(--a-text); }
 
-.wp-block-query-pagination { margin-top: clamp(3rem, 6vw, 5rem); gap: 1.5rem; font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; }
+.wp-block-query-pagination { margin-top: clamp(3rem, 6vw, 5rem); gap: 1.5rem; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; }
 .wp-block-query-pagination a { text-decoration: none; }
 .wp-block-query-pagination .current { color: var(--a-accent); }
 
@@ -626,7 +626,7 @@ body.has-overlay-header .atelier-site-header:not(.is-scrolled) {
 .atelier-testimonial__by { display: flex; align-items: center; gap: 1rem; }
 .atelier-testimonial__by > span { display: flex; flex-direction: column; gap: .25rem; }
 .atelier-testimonial__photo { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
-.atelier-testimonial cite { font-style: normal; font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 500; }
+.atelier-testimonial cite { font-style: normal; font-size: .8rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 500; }
 .atelier-testimonial__occasion, .atelier-testimonial__source { font-size: .85rem; color: var(--a-muted); }
 .atelier-testimonial__occasion a, .atelier-testimonial__source a { color: inherit; }
 .atelier-slider-nav { display: flex; justify-content: center; gap: .75rem; margin-top: 2rem; }
@@ -666,7 +666,7 @@ body.has-overlay-header .atelier-site-header:not(.is-scrolled) {
 	display: grid; grid-template-columns: 24px 7rem 1fr; align-items: center; gap: 1rem; padding: 1rem 0; text-decoration: none; color: var(--a-text); transition: color .3s, padding .5s var(--a-ease-out);
 }
 .atelier-contact-links--list a:hover { color: var(--a-accent); padding-left: .5rem; }
-.atelier-contact-links__label { font-size: .66rem; letter-spacing: .22em; text-transform: uppercase; color: var(--a-muted); }
+.atelier-contact-links__label { font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; color: var(--a-muted); }
 .atelier-contact-links__value { font-size: .98rem; word-break: break-word; }
 .atelier-contact-links--icons { display: flex; flex-wrap: wrap; gap: .6rem; }
 .atelier-contact-links.is-centered, .is-centered .atelier-contact-links { justify-content: center; }
@@ -681,11 +681,11 @@ body.has-overlay-header .atelier-site-header:not(.is-scrolled) {
 	.atelier-form__grid { grid-template-columns: 1fr 1fr; }
 	.atelier-form__field--venue, .atelier-form__field--message { grid-column: 1 / -1; }
 }
-.atelier-form label { display: block; font-size: .66rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--a-muted); margin-bottom: .5rem; }
+.atelier-form label { display: block; font-size: .75rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--a-muted); margin-bottom: .5rem; }
 .atelier-form__req { color: var(--a-accent); }
-.atelier-form__opt { text-transform: none; letter-spacing: .02em; font-weight: 300; }
+.atelier-form__opt { text-transform: none; letter-spacing: .02em; font-weight: 400; }
 .atelier-form :is(input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select, textarea) {
-	width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; font-weight: 300; color: var(--a-text);
+	width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; font-weight: 400; color: var(--a-text);
 	background: transparent; border: 0; border-bottom: 1px solid var(--a-line); border-radius: 0; padding: var(--field-pad) 0; transition: border-color .3s;
 	color-scheme: dark;
 }
@@ -788,7 +788,7 @@ body.has-overlay-header .atelier-site-header:not(.is-scrolled) {
 .atelier-story-hero__title { font-size: clamp(3.25rem, 10vw, 9rem); font-weight: 300; line-height: .95; letter-spacing: -.02em; margin: 0 0 2rem; color: inherit; }
 .atelier-story-hero__title .atelier-amp { color: #e9dcc5; }
 .atelier-story-hero.is-plain .atelier-story-hero__title .atelier-amp { color: var(--a-accent); }
-.atelier-story-hero__meta { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem 2rem; list-style: none; margin: 0; padding: 0; font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: rgba(255, 255, 255, .85); }
+.atelier-story-hero__meta { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem 2rem; list-style: none; margin: 0; padding: 0; font-size: .8rem; letter-spacing: .22em; text-transform: uppercase; color: rgba(255, 255, 255, .85); }
 .atelier-story-hero.is-plain .atelier-story-hero__meta { color: var(--a-muted); }
 .atelier-story-hero__meta li { display: inline-flex; align-items: center; gap: .6rem; }
 .atelier-story-hero__meta .atelier-icon { width: 16px; height: 16px; opacity: .8; }
@@ -841,7 +841,7 @@ body.has-overlay-header .atelier-site-header:not(.is-scrolled) {
 .atelier-demo-note {
 	border: 1px dashed var(--a-accent); padding: .9rem 1.2rem; font-size: .85rem; color: var(--a-muted); background: color-mix(in srgb, var(--a-accent) 6%, transparent);
 }
-.atelier-demo-note::before { content: "DEMO"; font-size: .62rem; letter-spacing: .22em; font-weight: 600; color: var(--a-accent); margin-right: .75rem; }
+.atelier-demo-note::before { content: "DEMO"; font-size: .7rem; letter-spacing: .22em; font-weight: 600; color: var(--a-accent); margin-right: .75rem; }
 .atelier-empty-note { padding: 2rem; border: 1px dashed var(--a-line); color: var(--a-muted); text-align: center; font-size: .9rem; }
 
 /* Instagram */
@@ -859,16 +859,16 @@ body.has-overlay-header .atelier-site-header:not(.is-scrolled) {
 .atelier-footer__top { margin-bottom: var(--wp--preset--spacing--50); }
 .atelier-footer .wp-block-site-title a { text-decoration: none; }
 .atelier-footer__brand { margin-bottom: 1rem; line-height: 1; }
-.atelier-footer__heading { font-family: var(--a-sans) !important; font-size: .66rem !important; font-weight: 500 !important; letter-spacing: .26em; text-transform: uppercase; color: var(--a-accent); margin: .5rem 0 1.5rem; }
-.atelier-footer__nav .wp-block-navigation-item__content { text-decoration: none; font-size: .72rem; color: var(--a-muted); }
+.atelier-footer__heading { font-family: var(--a-sans) !important; font-size: .75rem !important; font-weight: 500 !important; letter-spacing: .26em; text-transform: uppercase; color: var(--a-accent); margin: .5rem 0 1.5rem; }
+.atelier-footer__nav .wp-block-navigation-item__content { text-decoration: none; font-size: .8rem; color: var(--a-muted); }
 .atelier-footer__nav .wp-block-navigation-item__content:hover { color: var(--a-text); }
 .atelier-footer .atelier-contact-links { margin: 0 0 2rem; }
 .atelier-footer .atelier-contact-links--list a { grid-template-columns: 24px 1fr; }
 .atelier-footer .atelier-contact-links--list .atelier-contact-links__label { display: none; }
 .atelier-footer__bottom { border-top: 1px solid var(--a-line); padding-top: 1.75rem; gap: 1rem 2rem; }
 .atelier-footer__bottom p { margin: 0; }
-.atelier-footer__legal { gap: .5rem 1.75rem; font-size: .75rem; }
-.atelier-footer__legal a, .atelier-footer__legal button { color: var(--a-muted); text-decoration: none; font-size: .75rem; }
+.atelier-footer__legal { gap: .5rem 1.75rem; font-size: .8rem; }
+.atelier-footer__legal a, .atelier-footer__legal button { color: var(--a-muted); text-decoration: none; font-size: .8rem; }
 .atelier-footer__legal a:hover, .atelier-footer__legal button:hover { color: var(--a-text); }
 
 /* ---------- Baner cookies ---------- */
@@ -903,6 +903,22 @@ body.has-overlay-header .atelier-site-header:not(.is-scrolled) {
 	.atelier-consent__actions [data-consent-action="accept"], .atelier-consent__actions [data-consent-action="save"] { flex-basis: auto; }
 }
 
+/* ---------- Przyklejony przycisk „Zapytaj o termin” (tylko telefon) ---------- */
+
+.atelier-sticky-cta { display: none; }
+@media (max-width: 699px) {
+	.atelier-sticky-cta {
+		display: block; position: fixed; z-index: 95; left: 0; right: 0; bottom: 0;
+		padding: .6rem var(--a-gutter) calc(.6rem + env(safe-area-inset-bottom));
+		background: linear-gradient(to top, color-mix(in srgb, var(--a-bg) 92%, transparent) 55%, transparent);
+		transform: translateY(110%); opacity: 0; visibility: hidden;
+		transition: transform .45s var(--a-ease-out), opacity .3s var(--a-ease), visibility 0s linear .45s;
+	}
+	.atelier-sticky-cta.is-visible { transform: none; opacity: 1; visibility: visible; transition-delay: 0s; }
+	.atelier-sticky-cta[hidden] { display: none; }
+	.atelier-sticky-cta .atelier-btn { box-sizing: border-box; display: flex; justify-content: center; width: 100%; padding-block: 1rem; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+}
+
 /* ---------- Lightbox ---------- */
 
 .atelier-lb {
@@ -911,7 +927,7 @@ body.has-overlay-header .atelier-site-header:not(.is-scrolled) {
 }
 .atelier-lb.is-open { opacity: 1; }
 .atelier-lb[hidden] { display: none; }
-.atelier-lb__bar { display: flex; justify-content: space-between; align-items: center; padding: 1rem clamp(1rem, 3vw, 2rem); font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
+.atelier-lb__bar { display: flex; justify-content: space-between; align-items: center; padding: 1rem clamp(1rem, 3vw, 2rem); font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
 .atelier-lb__stage { position: relative; display: grid; place-items: center; overflow: hidden; padding: 0 clamp(0rem, 6vw, 6rem); }
 .atelier-lb__img { max-width: 100%; max-height: calc(100svh - 9rem); width: auto; height: auto; object-fit: contain; user-select: none; -webkit-user-drag: none; transition: opacity .35s var(--a-ease), transform .45s var(--a-ease-out); }
 .atelier-lb__img.is-loading { opacity: 0; transform: scale(.985); }
@@ -1010,7 +1026,7 @@ body.atelier-lb-open { overflow: hidden; }
 
 /* ---------- Druk ---------- */
 @media print {
-	.atelier-site-header, .atelier-footer, .atelier-consent, .atelier-hero__controls { display: none !important; }
+	.atelier-site-header, .atelier-footer, .atelier-consent, .atelier-sticky-cta, .atelier-hero__controls { display: none !important; }
 	body { background: #fff; color: #000; }
 }
 
@@ -1151,7 +1167,7 @@ html.atelier-protect :is(.atelier-fig, .atelier-tile, .atelier-lb__stage, .ateli
 .atelier-gallery__slider .atelier-fig__link:hover img { transform: none; }
 .atelier-gallery__slider .atelier-fig__caption { position: absolute; bottom: 0; left: 0; right: 0; padding: .75rem 1rem; }
 .atelier-gallery__slider .atelier-fig { position: relative; }
-.atelier-gslider__count { position: absolute; right: 1rem; top: 1rem; margin: 0; font-size: .7rem; letter-spacing: .2em; color: #fff; background: rgba(0, 0, 0, .45); padding: .35rem .7rem; }
+.atelier-gslider__count { position: absolute; right: 1rem; top: 1rem; margin: 0; font-size: .75rem; letter-spacing: .2em; color: #fff; background: rgba(0, 0, 0, .45); padding: .35rem .7rem; }
 .atelier-gslider__thumbs { display: flex; gap: .4rem; overflow-x: auto; margin-top: .75rem; padding-bottom: .4rem; scrollbar-width: thin; scrollbar-color: var(--a-line) transparent; }
 .atelier-gslider__thumb { flex: none; width: 76px; height: 56px; padding: 0; border: 1px solid transparent; background: var(--a-bg-3); cursor: pointer; opacity: .5; transition: opacity .3s, border-color .3s; }
 .atelier-gslider__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
