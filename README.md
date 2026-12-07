@@ -56,6 +56,10 @@ Przycisk **Przywróć poprzedni stan** cofa wszystkie te zmiany. Wtyczki nie są
 **Aktualizacja motywu** do nowszej wersji: Wygląd → Motywy → Dodaj nowy → Wyślij motyw na serwer →
 wybierz nowy `atelier.zip` → **Zastąp bieżący wgranym**. Treści i ustawienia zostają.
 
+**Aktualizacje jednym kliknięciem (od wersji 1.9.4):** po zainstalowaniu bezpłatnej wtyczki **Git Updater**
+(plik z git-updater.com → Wtyczki → Dodaj nową → Wyślij wtyczkę na serwer) nowe wersje motywu pojawiają się
+w kokpicie jak zwykłe aktualizacje — wystarczy kliknąć **Aktualizuj** (wcześniej zrób kopię zapasową).
+
 > Jeśli WordPress jest zainstalowany w podkatalogu (np. `domena.pl/strona/`), sprawdź linki przycisków
 > w nagłówku i stopce (Wygląd → Edytor → Wzorce → Nagłówek/Stopka) — domyślnie wskazują `/kontakt/`.
 

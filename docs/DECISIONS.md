@@ -24,6 +24,8 @@
 13. **Treści demo wyraźnie oznaczone i usuwalne** (`_atelier_demo`), bez fikcyjnych opinii podawanych jako prawdziwe.
 14. **Aktywacja niczego nie nadpisuje** (istniejące strony/menu zostają); świadome wdrożenie układu przez „Układ strony” z kopią.
 15. **Repozytorium = katalog motywu**, pliki deweloperskie wyłączone z paczek (`.gitattributes`, `tools/build-zip.sh`).
+16. **Wdrażanie przez Git Updater z publicznego repozytorium** (decyzja właściciela 2026-12-07: bez płatnych licencji).
+    Konsekwencja: kod i dokumentacja są publiczne — żadnych danych osobowych ani sekretów w repozytorium.
 
 ## Ograniczenia i pułapki (zweryfikowane)
 - **Folder motywu musi zostać `atelier`.** Zmiany z Edytora witryny i style globalne są przypisane do slugu motywu.
@@ -44,5 +46,5 @@
 - **Brak testów automatycznych w repozytorium** — kontrola przez `tools/check.sh`, `tools/audit-crawl.js` i ręczne zrzuty Playwright.
 - **Niezweryfikowane w realnym świecie** (brak sieci w środowisku testowym): dostarczenie powiadomień ntfy/Telegram,
   Turnstile, GA4, kanał Instagram (Smash Balloon) w szablonie po zgodzie, wysyłka e-maili (wymaga SMTP na produkcji).
-- **Git Updater** (opcja wdrożenia): slug = nazwa repo (`fotograf_www` ≠ `atelier`) i prywatne repo wymaga płatnej licencji
-  po okresie próbnym — patrz `docs/DEPLOYMENT.md`.
+- **Git Updater:** slug = nazwa repozytorium, więc repozytorium MUSI nazywać się `atelier`; repozytorium publiczne,
+  bo prywatne wymaga płatnej licencji po okresie próbnym. Scalenie do `main` z wyższą wersją = aktualizacja na produkcji.
