@@ -26,6 +26,8 @@ function atelier_activate() {
 	if ( ! get_option( 'atelier_installed' ) ) {
 		atelier_install_defaults();
 		update_option( 'atelier_installed', ATELIER_VERSION );
+		// Komunikat powitalny: tylko po pierwszej instalacji, jeden raz (zob. niżej).
+		update_option( 'atelier_welcome_pending', 1, false );
 	}
 	flush_rewrite_rules();
 }
@@ -154,27 +156,26 @@ function atelier_create_navigation( $ids, $force = false ) {
 	return is_wp_error( $nav ) ? 0 : (int) $nav;
 }
 
-/* Komunikat powitalny po aktywacji. */
+/*
+ * Komunikat powitalny — pokazywany JEDEN raz, na pierwszym ekranie kokpitu po pierwszej instalacji motywu
+ * (flaga `atelier_welcome_pending` ustawiana w atelier_activate()). Aktualizacje motywu, ponowna aktywacja
+ * i instalacje sprzed 1.9.8 go nie pokazują. Skróty z komunikatu są stale w Ustawienia strony.
+ */
 add_action(
 	'admin_notices',
 	static function () {
-		if ( ! current_user_can( 'manage_options' ) || get_option( 'atelier_welcome_dismissed' ) ) {
+		if ( ! current_user_can( 'manage_options' ) || ! get_option( 'atelier_welcome_pending' ) ) {
 			return;
 		}
-		if ( isset( $_GET['atelier_dismiss'] ) && check_admin_referer( 'atelier_dismiss' ) ) {
-			update_option( 'atelier_welcome_dismissed', 1 );
-			return;
-		}
+		delete_option( 'atelier_welcome_pending' );
 		$settings = admin_url( 'admin.php?page=atelier-settings' );
 		$demo     = admin_url( 'admin.php?page=atelier-settings&tab=demo' );
 		$help     = admin_url( 'admin.php?page=atelier-help' );
-		$dismiss  = wp_nonce_url( add_query_arg( 'atelier_dismiss', 1 ), 'atelier_dismiss' );
-		echo '<div class="notice notice-info atelier-welcome"><p><strong>' . esc_html__( 'Motyw Atelier jest gotowy.', 'atelier' ) . '</strong> ' . esc_html__( 'Utworzono strony, menu i kategorie portfolio.', 'atelier' ) . '</p><p>';
+		echo '<div class="notice notice-info is-dismissible atelier-welcome"><p><strong>' . esc_html__( 'Motyw Atelier jest gotowy.', 'atelier' ) . '</strong> ' . esc_html__( 'Utworzono strony, menu i kategorie portfolio.', 'atelier' ) . '</p><p>';
 		echo '<a class="button button-primary" href="' . esc_url( $settings ) . '">' . esc_html__( '1. Uzupełnij dane kontaktowe', 'atelier' ) . '</a> ';
 		echo '<a class="button" href="' . esc_url( admin_url( 'post-new.php?post_type=historia' ) ) . '">' . esc_html__( '2. Dodaj pierwszą historię ślubną', 'atelier' ) . '</a> ';
 		echo '<a class="button" href="' . esc_url( admin_url( 'admin.php?page=atelier-settings&tab=layout' ) ) . '">' . esc_html__( 'Masz już treści? Zastosuj układ Atelier', 'atelier' ) . '</a> ';
 		echo '<a class="button" href="' . esc_url( $demo ) . '">' . esc_html__( 'Podgląd z treściami demo', 'atelier' ) . '</a> ';
-		echo '<a class="button-link" href="' . esc_url( $help ) . '">' . esc_html__( 'Instrukcja', 'atelier' ) . '</a> · ';
-		echo '<a class="button-link" href="' . esc_url( $dismiss ) . '">' . esc_html__( 'Ukryj', 'atelier' ) . '</a></p></div>';
+		echo '<a class="button-link" href="' . esc_url( $help ) . '">' . esc_html__( 'Instrukcja', 'atelier' ) . '</a></p></div>';
 	}
 );

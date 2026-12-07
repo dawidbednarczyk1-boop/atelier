@@ -16,6 +16,8 @@ Priorytety: **P1** — wpływa na zlecenia/wizerunek, **P2** — warto, **P3** �
 - [ ] (Treść) H1 z „fotograf ślubny Koszalin” + jeden prawdziwy fakt na pierwszym ekranie (fakt podaje właściciel).
 - [ ] (Treść) Strona główna: zdjęcia powtarzają się 3×; usunąć jedną z sekcji portfolio („Świeżo z reportażu” lub „Kadry…”) albo zmienić okładki.
 
+- [x] (Kod, 1.9.8) Baner „Motyw Atelier jest gotowy” w kokpicie pokazywany tylko raz, po pierwszej instalacji (wcześniej wisiał do kliknięcia „Ukryj”).
+
 ## P2
 - [x] (Kod, 1.9.6) Przyklejony przycisk „Zapytaj o termin” na telefonie.
 - [x] (Kod, 1.9.7) Czytelność: drobne napisy 10,5–11 px (nadtytuły, metryczki, nagłówki stopki) → 12–13 px; tekst Inter 300 → 400 na ciemnym tle.
