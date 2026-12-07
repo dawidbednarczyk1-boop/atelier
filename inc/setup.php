@@ -196,3 +196,19 @@ add_action( 'enqueue_block_editor_assets', 'atelier_editor_assets' );
 function atelier_editor_assets() {
 	wp_enqueue_style( 'atelier-editor-ui', ATELIER_URI . '/assets/css/editor-ui.css', array(), ATELIER_VERSION );
 }
+
+add_action( 'wp_footer', 'atelier_sticky_cta', 4 );
+/**
+ * Przyklejony przycisk „Zapytaj o termin” na telefonie (widoczność steruje main.js, wygląd — main.css).
+ * Nie pojawia się na stronie kontaktowej (tam formularz jest na miejscu).
+ */
+function atelier_sticky_cta() {
+	if ( ! (int) atelier_option( 'sticky_cta', 1 ) || is_customize_preview() ) {
+		return;
+	}
+	$contact = (int) atelier_option( 'contact_page' );
+	if ( ( $contact && is_page( $contact ) ) || is_page( 'kontakt' ) ) {
+		return;
+	}
+	echo '<div class="atelier-sticky-cta" id="atelier-sticky-cta" hidden><a class="atelier-btn atelier-btn--solid" href="' . esc_url( atelier_contact_url() . '#formularz' ) . '"><span>' . esc_html( atelier_option( 'cta_label', __( 'Zapytaj o termin', 'atelier' ) ) ) . '</span></a></div>' . "\n";
+}

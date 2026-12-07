@@ -54,6 +54,7 @@ function atelier_default_settings() {
 		'thumb_sharpness'   => 'high',
 		'disable_seo'       => 0,
 		'cta_label'         => 'Zapytaj o termin',
+		'sticky_cta'        => 1,
 		'contact_page'      => 0,
 		'privacy_page'      => 0,
 		'transitions'       => 1,

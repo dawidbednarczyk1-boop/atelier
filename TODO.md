@@ -17,7 +17,7 @@ Priorytety: **P1** — wpływa na zlecenia/wizerunek, **P2** — warto, **P3** �
 - [ ] (Treść) Strona główna: zdjęcia powtarzają się 3×; usunąć jedną z sekcji portfolio („Świeżo z reportażu” lub „Kadry…”) albo zmienić okładki.
 
 ## P2
-- [ ] (Kod) Przyklejony przycisk „Zapytaj o termin” na telefonie.
+- [x] (Kod, 1.9.6) Przyklejony przycisk „Zapytaj o termin” na telefonie.
 - [ ] (Kod) Czytelność: drobne napisy 10,5–11 px (nadtytuły, metryczki, nagłówki stopki) → 12–13 px; tekst Inter 300 → 400 na ciemnym tle.
 - [ ] (Treść) Krótsza nazwa witryny (tytuły w Google ucinane); menu „START” → „Strona główna”.
 - [ ] (Kod) Opcjonalny `og:image` strony głównej z pierwszego zdjęcia bloku `hero`, gdy brak domyślnego.

@@ -35,6 +35,8 @@ opinie, FAQ i formularz — edytuje się w kokpicie WordPressa, bez kodu.
    - tworzy kategorie portfolio i kategorie bloga.
 3. **Ustawienia strony** (w menu kokpitu) — uzupełnij:
    - *Firma i kontakt*: nazwa, imię i nazwisko, **e-mail do zapytań**, telefon, miasto, obszar działania,
+     tekst przycisku „Zapytaj o termin” i **przyklejony przycisk na telefonie** (po przewinięciu pierwszego ekranu
+     u dołu ekranu pojawia się przycisk do formularza; chowa się przy formularzu, w stopce i na stronie Kontakt — można go wyłączyć),
    - *Social media*: Instagram, Facebook (pojawią się w stopce, na stronie kontaktu i w danych Schema.org),
    - *SEO i analityka*: kod Google Search Console, identyfikator GA4, domyślny obraz udostępniania.
 4. **Wygląd → Edytor → Style** — logo (blok „Logo witryny” w nagłówku), kolory i fonty.
