@@ -12,7 +12,7 @@ Priorytety: **P1** — wpływa na zlecenia/wizerunek, **P2** — warto, **P3** �
 ## P1
 - [ ] (Treść) Podmienić 2 obrazy demo na stronie Start: sekcja z cytatem (`demo-09.jpg`) i zaproszenie do kontaktu (`demo-08.jpg`).
 - [ ] (Treść) „Domyślny obraz udostępniania” w Ustawienia strony → SEO (brak `og:image` na stronie głównej).
-- [ ] (Kod) Baner cookies zasłania podtytuł i przycisk ekranu powitalnego przy pierwszej wizycie — przenieść w prawy róg / zmniejszyć.
+- [x] (Kod, 1.9.5) Baner cookies zasłania podtytuł i przycisk ekranu powitalnego przy pierwszej wizycie — przenieść w prawy róg / zmniejszyć.
 - [ ] (Treść) H1 z „fotograf ślubny Koszalin” + jeden prawdziwy fakt na pierwszym ekranie (fakt podaje właściciel).
 - [ ] (Treść) Strona główna: zdjęcia powtarzają się 3×; usunąć jedną z sekcji portfolio („Świeżo z reportażu” lub „Kadry…”) albo zmienić okładki.
 
