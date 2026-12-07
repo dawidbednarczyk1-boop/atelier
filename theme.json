@@ -108,7 +108,7 @@
 				{
 					"slug": "x-small",
 					"name": "Bardzo mały",
-					"size": "0.75rem",
+					"size": "0.8rem",
 					"fluid": false
 				},
 				{
@@ -263,7 +263,7 @@
 		"typography": {
 			"fontFamily": "var:preset|font-family|sans",
 			"fontSize": "var:preset|font-size|medium",
-			"fontWeight": "300",
+			"fontWeight": "400",
 			"lineHeight": "1.75",
 			"letterSpacing": "0.005em"
 		},

@@ -26,6 +26,7 @@
 | 1.9.4 | Nagłówki Git Updater (`GitHub Theme URI`, `Primary Branch: main`) — bez zmian w działaniu |
 | 1.9.5 | Baner cookies: kompaktowy, w prawym dolnym rogu (komputer) i niski pasek u dołu (telefon) — nie zasłania tytułu i przycisku ekranu powitalnego |
 | 1.9.6 | Przyklejony przycisk „Zapytaj o termin” na telefonie (po pierwszym ekranie; chowa się przy formularzu, stopce, banerze cookies, menu i na stronie Kontakt); opcja w Ustawienia strony → Firma i kontakt |
+| 1.9.7 | Czytelność: drobne napisy (nadtytuły, metryczki, etykiety, stopka) 10,5–11,5 px → 12–13 px; tekst Inter 300 → 400 (theme.json, lead, podtytuł ekranu powitalnego, formularz); rozmiar „Bardzo mały” 0,75 → 0,8 rem |
 
 ## Ostatni audyt (wersja 1.9.3, czysta instalacja z treściami demo)
 - Składnia: 40 plików PHP, 4 JS (bez vendor), `theme.json` — bez błędów. `debug.log` motywu pusty.
