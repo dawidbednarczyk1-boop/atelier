@@ -5,7 +5,7 @@ Kolejność ładowania: `functions.php` (`$atelier_modules`). Każdy plik ma nag
 | Moduł (`inc/`) | Odpowiada za |
 |---|---|
 | `helpers.php` | `atelier_option()`, `atelier_default_settings()` (wszystkie klucze ustawień), rodzaje sesji, URL kontaktu (`?rodzaj=`), ikony SVG, formatowanie dat, wykrywanie wtyczek SEO |
-| `setup.php` | wsparcie motywu, rozmiary zdjęć (`atelier-s` 640, `-m` 1024, `-l` 1600, `-xl` 2200, `-portrait` 900×1200 crop), próg 2560 px, jakość, konwersja do WebP/AVIF, ładowanie CSS/JS, wczesny `<head>` (klasy `js`/`atelier-protect`, preload 2 czcionek, View Transitions), klasa `has-overlay-header`, auto-ALT przy wgrywaniu, ograniczenie typów plików dla nie-adminów |
+| `setup.php` | wsparcie motywu, rozmiary zdjęć (`atelier-s` 640, `-m` 1024, `-l` 1600, `-xl` 2200, `-portrait` 900×1200 crop), próg 2560 px, jakość, konwersja do WebP/AVIF, ładowanie CSS/JS, wczesny `<head>` (klasy `js`/`atelier-protect`, preload 2 czcionek, View Transitions), klasa `has-overlay-header`, auto-ALT przy wgrywaniu, ograniczenie typów plików dla nie-adminów; przyklejony przycisk „Zapytaj o termin” na telefonie (`atelier_sticky_cta`, opcja `sticky_cta`; widoczność: `initStickyCta()` w `main.js`) |
 | `post-types.php` | typy treści i taksonomia, przypisanie historii do kategorii, ukrywanie galerii prywatnych/z hasłem w archiwach i wyszukiwarce, kolumny w kokpicie |
 | `meta-fields.php` | grupy pól (szczegóły realizacji, wygląd galerii, cena usługi, opinia, FAQ) — jeden mechanizm renderu i zapisu, rejestracja meta w REST |
 | `gallery-options.php` | 8 stylów galerii + opcje (kolumny, odstępy, proporcje, efekt hover, lightbox, podpisy); rozstrzyganie: historia → ustawienie globalne → domyślne |

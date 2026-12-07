@@ -903,6 +903,22 @@ body.has-overlay-header .atelier-site-header:not(.is-scrolled) {
 	.atelier-consent__actions [data-consent-action="accept"], .atelier-consent__actions [data-consent-action="save"] { flex-basis: auto; }
 }
 
+/* ---------- Przyklejony przycisk „Zapytaj o termin” (tylko telefon) ---------- */
+
+.atelier-sticky-cta { display: none; }
+@media (max-width: 699px) {
+	.atelier-sticky-cta {
+		display: block; position: fixed; z-index: 95; left: 0; right: 0; bottom: 0;
+		padding: .6rem var(--a-gutter) calc(.6rem + env(safe-area-inset-bottom));
+		background: linear-gradient(to top, color-mix(in srgb, var(--a-bg) 92%, transparent) 55%, transparent);
+		transform: translateY(110%); opacity: 0; visibility: hidden;
+		transition: transform .45s var(--a-ease-out), opacity .3s var(--a-ease), visibility 0s linear .45s;
+	}
+	.atelier-sticky-cta.is-visible { transform: none; opacity: 1; visibility: visible; transition-delay: 0s; }
+	.atelier-sticky-cta[hidden] { display: none; }
+	.atelier-sticky-cta .atelier-btn { box-sizing: border-box; display: flex; justify-content: center; width: 100%; padding-block: 1rem; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+}
+
 /* ---------- Lightbox ---------- */
 
 .atelier-lb {
@@ -1010,7 +1026,7 @@ body.atelier-lb-open { overflow: hidden; }
 
 /* ---------- Druk ---------- */
 @media print {
-	.atelier-site-header, .atelier-footer, .atelier-consent, .atelier-hero__controls { display: none !important; }
+	.atelier-site-header, .atelier-footer, .atelier-consent, .atelier-sticky-cta, .atelier-hero__controls { display: none !important; }
 	body { background: #fff; color: #000; }
 }
 

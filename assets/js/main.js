@@ -533,6 +533,43 @@
 		} );
 	}
 
+	/* ---------- Przyklejony przycisk „Zapytaj o termin” (telefon) ----------
+	   Widoczny po przewinięciu pierwszego ekranu; chowa się, gdy na ekranie jest formularz,
+	   zaproszenie do kontaktu lub stopka, a także przy otwartym banerze cookies i menu. */
+	function initStickyCta() {
+		var bar = document.getElementById( 'atelier-sticky-cta' );
+		if ( ! bar ) return;
+		var link = $( 'a', bar );
+		var consent = document.getElementById( 'atelier-consent' );
+		var visibleTargets = [], ticking = false;
+		bar.hidden = false;
+		if ( 'IntersectionObserver' in window ) {
+			var io = new IntersectionObserver( function ( entries ) {
+				entries.forEach( function ( en ) {
+					var i = visibleTargets.indexOf( en.target );
+					if ( en.isIntersecting && i < 0 ) visibleTargets.push( en.target );
+					if ( ! en.isIntersecting && i > -1 ) visibleTargets.splice( i, 1 );
+				} );
+				update();
+			} );
+			$$( '.atelier-form, .atelier-footer, .atelier-story-cta' ).forEach( function ( el ) { io.observe( el ); } );
+		}
+		function update() {
+			ticking = false;
+			var menuOpen = !! $( '.wp-block-navigation__responsive-container.is-menu-open' );
+			var show = window.scrollY > window.innerHeight * 0.6 && ! visibleTargets.length && ! menuOpen && ! ( consent && ! consent.hidden );
+			bar.classList.toggle( 'is-visible', show );
+			bar.setAttribute( 'aria-hidden', show ? 'false' : 'true' );
+			if ( link ) link.tabIndex = show ? 0 : -1;
+		}
+		window.addEventListener( 'scroll', function () {
+			if ( ! ticking ) { window.requestAnimationFrame( update ); ticking = true; }
+		}, { passive: true } );
+		window.addEventListener( 'resize', update );
+		document.addEventListener( 'click', function () { setTimeout( update, 60 ); } );
+		update();
+	}
+
 	/* ---------- Do góry ---------- */
 	function initToTop() {
 		document.addEventListener( 'click', function ( e ) {
@@ -588,6 +625,7 @@
 		initSliders();
 		initForms();
 		initConsent();
+		initStickyCta();
 		initToTop();
 		initProtect();
 	}
