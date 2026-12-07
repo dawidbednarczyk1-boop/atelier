@@ -238,6 +238,7 @@ tylko na stronach z galerią; brak jQuery na froncie; wyłączone emoji WordPres
 ## 7. Prywatność, zgody, bezpieczeństwo
 
 - **Baner cookies** pojawia się tylko wtedy, gdy strona używa cookies opcjonalnych (GA4 lub kanał Instagram).
+  Na komputerze jest niewielkim okienkiem w prawym dolnym rogu, na telefonie — niskim paskiem u dołu ekranu.
   Przyciski „Tylko niezbędne” i „Akceptuję wszystkie” są równorzędne, jest też „Dostosuj”.
   GA4 ładuje się wyłącznie po zgodzie (Consent Mode v2). Zmiana decyzji: link „Ustawienia cookies” w stopce.
 - **Polityka prywatności**: utworzona strona-szablon z polami [do uzupełnienia] — wymaga dostosowania (najlepiej z prawnikiem).
