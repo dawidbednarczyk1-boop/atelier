@@ -1,0 +1,7 @@
+/* Atelier — style ładowane w obszarze edycji (iframe edytora). */
+html.js .atelier-reveal, .atelier-reveal, .is-style-atelier-reveal { opacity: 1 !important; transform: none !important; }
+.atelier-editor-block .atelier-hero { height: 70vh; min-height: 420px; }
+.atelier-editor-block .atelier-story-hero { min-height: 60vh; }
+.atelier-editor-block .atelier-tile.is-paged { display: block; }
+.atelier-editor-block a { pointer-events: none; }
+.editor-styles-wrapper { background: var(--wp--preset--color--base); }

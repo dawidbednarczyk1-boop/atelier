@@ -1,0 +1,65 @@
+/* Atelier — kokpit: panele pól, menedżer galerii, ustawienia. */
+
+.atelier-fields .atelier-field { margin: 0 0 14px; }
+.atelier-fields label { display: block; font-weight: 600; margin-bottom: 4px; }
+.atelier-fields .atelier-field--checkbox label { font-weight: 400; }
+.atelier-fields .description { margin-top: 4px; }
+#atelier_service_details .atelier-fields, #atelier_testimonial_details .atelier-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0 24px; }
+#atelier_service_details .atelier-field--textarea { grid-column: 1 / -1; }
+
+/* Menedżer galerii */
+.atelier-gm__toolbar, .atelier-gm__bulk { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 12px; }
+.atelier-gm__toolbar .button .dashicons { line-height: 1.4; font-size: 16px; vertical-align: text-bottom; }
+.atelier-gm__sep { flex: 1; }
+.atelier-gm__count { color: #50575e; font-weight: 600; }
+.atelier-gm__bulk { background: #f0f6fc; border: 1px solid #c5d9ed; padding: 8px 12px; border-radius: 4px; }
+.atelier-gm__drop { position: relative; border: 2px dashed #c3c4c7; border-radius: 6px; padding: 12px; min-height: 120px; background: #fafafa; transition: border-color .2s, background .2s; }
+.atelier-gm__drop.is-dragover { border-color: #2271b1; background: #f0f6fc; }
+.atelier-gm__empty { display: none; text-align: center; color: #646970; padding: 28px 12px; cursor: pointer; }
+.atelier-gm.is-empty .atelier-gm__empty { display: block; }
+.atelier-gm__empty .dashicons { font-size: 42px; width: 42px; height: 42px; color: #8c8f94; }
+.atelier-gm__list { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.atelier-gm__item { position: relative; margin: 0; width: calc(130px * var(--r, 1.5)); max-width: 260px; min-width: 96px; background: #fff; border: 1px solid #dcdcde; border-radius: 4px; padding: 4px; box-sizing: border-box; cursor: grab; }
+.atelier-gm__item--text { width: 280px; display: flex; flex-direction: column; gap: 4px; padding: 6px; background: #fcf9e8; border-color: #e6d9a5; }
+.atelier-gm__item.is-selected { outline: 3px solid #2271b1; outline-offset: -1px; }
+.atelier-gm__item[data-layout="full"] { border-bottom: 3px solid #8c5e00; }
+.atelier-gm__item[data-layout="pair"], .atelier-gm__item[data-layout="mosaic"] { border-bottom: 3px solid #2271b1; }
+.atelier-gm__item[data-layout="wide"], .atelier-gm__item[data-layout="single"] { border-bottom: 3px solid #00a32a; }
+.atelier-gm__thumb { position: relative; height: 130px; overflow: hidden; background: #f0f0f1; border-radius: 2px; display: grid; place-items: center; }
+.atelier-gm__thumb--text { height: 28px; background: transparent; place-items: start; }
+.atelier-gm__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.atelier-gm__badge { position: absolute; left: 4px; top: 4px; background: #1d2327; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 2px; text-transform: uppercase; letter-spacing: .05em; }
+.atelier-gm__noalt { position: absolute; right: 4px; bottom: 4px; background: rgba(214, 54, 56, .9); color: #fff; font-size: 9px; padding: 1px 4px; border-radius: 2px; }
+.atelier-gm__orient { position: absolute; left: 4px; bottom: 4px; width: 10px; height: 14px; border: 1.5px solid #fff; border-radius: 1px; box-shadow: 0 0 2px rgba(0,0,0,.6); }
+.atelier-gm__item--landscape .atelier-gm__orient { width: 14px; height: 10px; }
+.atelier-gm__actions { position: absolute; right: 8px; top: 8px; display: flex; gap: 4px; opacity: 0; transition: opacity .15s; }
+.atelier-gm__item:hover .atelier-gm__actions, .atelier-gm__item:focus-within .atelier-gm__actions { opacity: 1; }
+.atelier-gm__actions button, .atelier-gm__item--text .atelier-gm__remove { width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .7); color: #fff; cursor: pointer; font-size: 15px; line-height: 26px; text-align: center; }
+.atelier-gm__actions .dashicons { font-size: 15px; width: 26px; height: 26px; line-height: 26px; }
+.atelier-gm__star.is-on { background: #dba617; color: #1d2327; }
+.atelier-gm__item .atelier-gm__star.is-on { opacity: 1; }
+.atelier-gm__item:has(.atelier-gm__star.is-on) .atelier-gm__actions { opacity: 1; }
+.atelier-gm__remove:hover { background: #d63638 !important; }
+.atelier-gm__item--text .atelier-gm__remove { position: absolute; right: 6px; top: 6px; }
+.atelier-gm__layout, .atelier-gm__caption { width: 100%; margin-top: 4px; font-size: 11px !important; min-height: 26px !important; line-height: 1.4 !important; padding: 0 4px !important; }
+.atelier-gm__t-title { font-weight: 600; }
+.atelier-gm__placeholder { width: 130px; height: 200px; border: 2px dashed #2271b1; border-radius: 4px; background: #f0f6fc; }
+.atelier-gm__item.is-uploading .atelier-gm__thumb { background: #e7e7e7; }
+.atelier-gm__spinner { width: 40px; height: 40px; border-radius: 50%; background: conic-gradient(#2271b1 var(--p, 0%), #dcdcde 0); mask: radial-gradient(circle, transparent 55%, #000 56%); -webkit-mask: radial-gradient(circle, transparent 55%, #000 56%); }
+.atelier-gm__progress { margin-top: 10px; height: 22px; background: #f0f0f1; border-radius: 3px; position: relative; overflow: hidden; }
+.atelier-gm__progress-bar { position: absolute; left: 0; top: 0; bottom: 0; background: #2271b1; transition: width .3s; }
+.atelier-gm__progress-text { position: relative; font-size: 12px; line-height: 22px; padding-left: 8px; color: #fff; mix-blend-mode: difference; }
+.atelier-gm__help { margin-top: 12px; color: #50575e; }
+.atelier-gm__help summary { cursor: pointer; font-weight: 600; }
+
+/* Ustawienia */
+.atelier-shortcuts { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 20px; }
+.atelier-shortcut { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; background: #fff; border: 1px solid #dcdcde; border-radius: 4px; text-decoration: none; color: #1d2327; font-weight: 500; }
+.atelier-shortcut:hover { border-color: #2271b1; color: #2271b1; }
+.atelier-demo-panel { background: #fff; border: 1px solid #dcdcde; padding: 8px 24px 24px; margin-top: 20px; max-width: 820px; }
+.atelier-help { max-width: 900px; font-size: 14px; line-height: 1.7; }
+.atelier-help h2 { margin-top: 2em; }
+.atelier-help ol li, .atelier-help ul li { margin-bottom: .5em; }
+.atelier-help .atelier-help__box { background: #fff; border-left: 4px solid #2271b1; padding: 12px 18px; margin: 16px 0; }
+.atelier-gm__bulk[hidden] { display: none; }
+.atelier-gm__item--portrait { min-width: 120px; }

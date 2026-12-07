@@ -1,0 +1,33 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"atelier-site-header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"atelier-main atelier-story","layout":{"type":"constrained"}} -->
+<main class="wp-block-group atelier-main atelier-story">
+	<!-- wp:atelier/story-header {"align":"full"} /-->
+
+	<!-- wp:group {"className":"atelier-story__intro","layout":{"type":"constrained","contentSize":"760px"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}}} -->
+	<div class="wp-block-group atelier-story__intro" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)">
+		<!-- wp:post-content {"className":"atelier-story__text","layout":{"type":"constrained"}} /-->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:atelier/story-gallery {"align":"full"} /-->
+
+	<!-- wp:template-part {"slug":"story-cta","tagName":"section","align":"full"} /-->
+
+	<!-- wp:atelier/story-nav {"align":"full"} /-->
+
+	<!-- wp:group {"align":"wide","className":"atelier-related","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
+	<div class="wp-block-group alignwide atelier-related" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+		<!-- wp:paragraph {"className":"atelier-eyebrow"} -->
+		<p class="atelier-eyebrow">Zobacz także</p>
+		<!-- /wp:paragraph -->
+		<!-- wp:heading {"level":2} -->
+		<h2 class="wp-block-heading">Inne historie</h2>
+		<!-- /wp:heading -->
+		<!-- wp:atelier/related {"count":3} /-->
+	</div>
+	<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"div"} /-->

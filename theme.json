@@ -1,0 +1,485 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Tło (grafit)",
+					"color": "#121212"
+				},
+				{
+					"slug": "base-2",
+					"name": "Tło sekcji (antracyt)",
+					"color": "#181817"
+				},
+				{
+					"slug": "base-3",
+					"name": "Powierzchnia",
+					"color": "#211f1d"
+				},
+				{
+					"slug": "line",
+					"name": "Linie",
+					"color": "#34312d"
+				},
+				{
+					"slug": "contrast",
+					"name": "Złamana biel",
+					"color": "#f2ede5"
+				},
+				{
+					"slug": "contrast-2",
+					"name": "Ciepła szarość",
+					"color": "#b8b0a4"
+				},
+				{
+					"slug": "beige",
+					"name": "Beż",
+					"color": "#d9cbb6"
+				},
+				{
+					"slug": "accent",
+					"name": "Szampan",
+					"color": "#c9b18a"
+				},
+				{
+					"slug": "accent-2",
+					"name": "Stonowane złoto",
+					"color": "#a88c62"
+				}
+			]
+		},
+		"layout": {
+			"contentSize": "720px",
+			"wideSize": "1360px"
+		},
+		"spacing": {
+			"units": [
+				"px",
+				"rem",
+				"vh",
+				"vw",
+				"%"
+			],
+			"spacingSizes": [
+				{
+					"slug": "10",
+					"name": "XS",
+					"size": "0.5rem"
+				},
+				{
+					"slug": "20",
+					"name": "S",
+					"size": "1rem"
+				},
+				{
+					"slug": "30",
+					"name": "M",
+					"size": "clamp(1.25rem, 2.5vw, 2rem)"
+				},
+				{
+					"slug": "40",
+					"name": "L",
+					"size": "clamp(2rem, 4vw, 3.5rem)"
+				},
+				{
+					"slug": "50",
+					"name": "XL",
+					"size": "clamp(3rem, 7vw, 6rem)"
+				},
+				{
+					"slug": "60",
+					"name": "2XL",
+					"size": "clamp(4.5rem, 11vw, 10rem)"
+				}
+			]
+		},
+		"typography": {
+			"fluid": true,
+			"defaultFontSizes": false,
+			"fontSizes": [
+				{
+					"slug": "x-small",
+					"name": "Bardzo mały",
+					"size": "0.75rem",
+					"fluid": false
+				},
+				{
+					"slug": "small",
+					"name": "Mały",
+					"size": "0.875rem",
+					"fluid": false
+				},
+				{
+					"slug": "medium",
+					"name": "Średni",
+					"size": "1.0625rem",
+					"fluid": {
+						"min": "1rem",
+						"max": "1.125rem"
+					}
+				},
+				{
+					"slug": "large",
+					"name": "Duży",
+					"size": "1.5rem",
+					"fluid": {
+						"min": "1.25rem",
+						"max": "1.75rem"
+					}
+				},
+				{
+					"slug": "x-large",
+					"name": "Bardzo duży",
+					"size": "2.5rem",
+					"fluid": {
+						"min": "1.875rem",
+						"max": "3rem"
+					}
+				},
+				{
+					"slug": "xx-large",
+					"name": "Nagłówek",
+					"size": "4rem",
+					"fluid": {
+						"min": "2.5rem",
+						"max": "5rem"
+					}
+				},
+				{
+					"slug": "display",
+					"name": "Display",
+					"size": "6.5rem",
+					"fluid": {
+						"min": "3rem",
+						"max": "8.5rem"
+					}
+				}
+			],
+			"fontFamilies": [
+				{
+					"slug": "serif",
+					"name": "Cormorant Garamond (nagłówki)",
+					"fontFamily": "\"Cormorant Garamond\", \"Cormorant\", Garamond, \"Times New Roman\", serif",
+					"fontFace": [
+						{
+							"fontFamily": "Cormorant Garamond",
+							"fontWeight": "300 700",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/cormorant-garamond-latin-wght-normal.woff2"
+							],
+							"unicodeRange": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+						},
+						{
+							"fontFamily": "Cormorant Garamond",
+							"fontWeight": "300 700",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/cormorant-garamond-latin-ext-wght-normal.woff2"
+							],
+							"unicodeRange": "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF"
+						},
+						{
+							"fontFamily": "Cormorant Garamond",
+							"fontWeight": "300 700",
+							"fontStyle": "italic",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/cormorant-garamond-latin-wght-italic.woff2"
+							],
+							"unicodeRange": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+						},
+						{
+							"fontFamily": "Cormorant Garamond",
+							"fontWeight": "300 700",
+							"fontStyle": "italic",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/cormorant-garamond-latin-ext-wght-italic.woff2"
+							],
+							"unicodeRange": "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF"
+						}
+					]
+				},
+				{
+					"slug": "sans",
+					"name": "Inter (tekst i nawigacja)",
+					"fontFamily": "Inter, \"Helvetica Neue\", Arial, system-ui, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Inter",
+							"fontWeight": "100 900",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/inter-latin-wght-normal.woff2"
+							],
+							"unicodeRange": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+						},
+						{
+							"fontFamily": "Inter",
+							"fontWeight": "100 900",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/inter-latin-ext-wght-normal.woff2"
+							],
+							"unicodeRange": "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF"
+						}
+					]
+				}
+			]
+		},
+		"custom": {
+			"header-height": "88px",
+			"radius": "0px",
+			"transition": "cubic-bezier(.22,.61,.36,1)"
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var:preset|color|base",
+			"text": "var:preset|color|contrast"
+		},
+		"spacing": {
+			"blockGap": "1.5rem",
+			"padding": {
+				"left": "clamp(1.25rem, 4vw, 3rem)",
+				"right": "clamp(1.25rem, 4vw, 3rem)",
+				"top": "0",
+				"bottom": "0"
+			}
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|sans",
+			"fontSize": "var:preset|font-size|medium",
+			"fontWeight": "300",
+			"lineHeight": "1.75",
+			"letterSpacing": "0.005em"
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|serif",
+					"fontWeight": "400",
+					"lineHeight": "1.05",
+					"letterSpacing": "-0.01em"
+				},
+				"color": {
+					"text": "var:preset|color|contrast"
+				}
+			},
+			"h1": {
+				"typography": {
+					"fontSize": "var:preset|font-size|xx-large",
+					"fontWeight": "300"
+				}
+			},
+			"h2": {
+				"typography": {
+					"fontSize": "var:preset|font-size|x-large",
+					"fontWeight": "300"
+				}
+			},
+			"h3": {
+				"typography": {
+					"fontSize": "var:preset|font-size|large",
+					"lineHeight": "1.2"
+				}
+			},
+			"h4": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|sans",
+					"fontSize": "var:preset|font-size|small",
+					"fontWeight": "500",
+					"letterSpacing": "0.18em",
+					"textTransform": "uppercase"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var:preset|color|contrast"
+				},
+				"typography": {
+					"textDecoration": "underline"
+				},
+				":hover": {
+					"color": {
+						"text": "var:preset|color|accent"
+					}
+				},
+				":focus-visible": {
+					"outline": {
+						"color": "var:preset|color|accent",
+						"style": "solid",
+						"width": "2px",
+						"offset": "3px"
+					}
+				}
+			},
+			"button": {
+				"color": {
+					"background": "transparent",
+					"text": "var:preset|color|contrast"
+				},
+				"border": {
+					"color": "var:preset|color|accent",
+					"width": "1px",
+					"style": "solid",
+					"radius": "0px"
+				},
+				"typography": {
+					"fontFamily": "var:preset|font-family|sans",
+					"fontSize": "0.75rem",
+					"fontWeight": "500",
+					"letterSpacing": "0.22em",
+					"textTransform": "uppercase",
+					"lineHeight": "1"
+				},
+				"spacing": {
+					"padding": {
+						"top": "1.15rem",
+						"bottom": "1.15rem",
+						"left": "2.2rem",
+						"right": "2.2rem"
+					}
+				},
+				":hover": {
+					"color": {
+						"text": "var:preset|color|base"
+					}
+				},
+				":focus-visible": {
+					"outline": {
+						"color": "var:preset|color|accent",
+						"style": "solid",
+						"width": "2px",
+						"offset": "3px"
+					}
+				}
+			},
+			"caption": {
+				"typography": {
+					"fontSize": "var:preset|font-size|small"
+				},
+				"color": {
+					"text": "var:preset|color|contrast-2"
+				}
+			}
+		},
+		"blocks": {
+			"core/quote": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|serif",
+					"fontSize": "var:preset|font-size|x-large",
+					"fontStyle": "italic",
+					"lineHeight": "1.25"
+				},
+				"border": {
+					"width": "0"
+				}
+			},
+			"core/pullquote": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|serif",
+					"fontSize": "var:preset|font-size|x-large",
+					"fontStyle": "italic",
+					"lineHeight": "1.25"
+				},
+				"border": {
+					"width": "0"
+				}
+			},
+			"core/separator": {
+				"color": {
+					"text": "var:preset|color|line"
+				}
+			},
+			"core/navigation": {
+				"typography": {
+					"fontSize": "0.72rem",
+					"fontWeight": "500",
+					"letterSpacing": "0.2em",
+					"textTransform": "uppercase"
+				}
+			},
+			"core/site-title": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|serif",
+					"fontSize": "1.65rem",
+					"fontWeight": "400",
+					"letterSpacing": "0.02em"
+				}
+			},
+			"core/post-date": {
+				"typography": {
+					"fontSize": "var:preset|font-size|x-small",
+					"letterSpacing": "0.18em",
+					"textTransform": "uppercase"
+				},
+				"color": {
+					"text": "var:preset|color|contrast-2"
+				}
+			},
+			"core/post-terms": {
+				"typography": {
+					"fontSize": "var:preset|font-size|x-small",
+					"letterSpacing": "0.18em",
+					"textTransform": "uppercase"
+				}
+			},
+			"core/details": {
+				"border": {
+					"bottom": {
+						"color": "var:preset|color|line",
+						"width": "1px",
+						"style": "solid"
+					}
+				}
+			}
+		}
+	},
+	"templateParts": [
+		{
+			"name": "header",
+			"title": "Nagłówek",
+			"area": "header"
+		},
+		{
+			"name": "footer",
+			"title": "Stopka",
+			"area": "footer"
+		},
+		{
+			"name": "story-cta",
+			"title": "Wezwanie do kontaktu (historie)",
+			"area": "uncategorized"
+		}
+	],
+	"customTemplates": [
+		{
+			"name": "page-wide",
+			"title": "Strona — pełna szerokość (bez tytułu)",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "page-cover",
+			"title": "Strona — z dużym zdjęciem wyróżniającym",
+			"postTypes": [
+				"page"
+			]
+		}
+	]
+}

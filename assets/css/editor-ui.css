@@ -1,0 +1,4 @@
+/* Atelier — drobne style interfejsu edytora (panel boczny). */
+.atelier-images-control__list { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+.atelier-images-control__thumb { width: 54px; height: 54px; background: #ddd center / cover no-repeat; border-radius: 2px; }
+.atelier-images-control .components-button + .components-button { margin-left: 8px; }

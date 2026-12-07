@@ -1,0 +1,8 @@
+# Paczki budowane lokalnie (tools/build-zip.sh)
+dist/
+*.zip
+# Narzędzia i pliki tymczasowe
+node_modules/
+.taste-skill/
+*.log
+.DS_Store

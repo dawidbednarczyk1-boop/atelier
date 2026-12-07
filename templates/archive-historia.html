@@ -1,0 +1,54 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"atelier-site-header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"atelier-main atelier-archive","layout":{"type":"constrained"}} -->
+<main class="wp-block-group atelier-main atelier-archive">
+	<!-- wp:group {"className":"atelier-page-header","layout":{"type":"constrained","contentSize":"880px"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|50"}}}} -->
+	<div class="wp-block-group atelier-page-header" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--50)">
+		<!-- wp:paragraph {"align":"center","className":"atelier-eyebrow"} -->
+		<p class="has-text-align-center atelier-eyebrow">Reportaże ślubne</p>
+		<!-- /wp:paragraph -->
+		<!-- wp:heading {"textAlign":"center","level":1,"fontSize":"display"} -->
+		<h1 class="wp-block-heading has-text-align-center has-display-font-size">Historie ślubne</h1>
+		<!-- /wp:heading -->
+		<!-- wp:paragraph {"align":"center","textColor":"contrast-2","fontSize":"large","className":"atelier-lead"} -->
+		<p class="has-text-align-center atelier-lead has-contrast-2-color has-text-color has-large-font-size">Każdy ślub to inna opowieść. Tu znajdziecie pełne reportaże — od porannych przygotowań po ostatni taniec.</p>
+		<!-- /wp:paragraph -->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:query {"queryId":1,"query":{"inherit":true,"perPage":12},"align":"wide","className":"atelier-story-list"} -->
+	<div class="wp-block-query alignwide atelier-story-list">
+		<!-- wp:post-template {"className":"atelier-story-list__grid","layout":{"type":"default"}} -->
+			<!-- wp:group {"className":"atelier-story-item atelier-reveal","layout":{"type":"default"}} -->
+			<div class="wp-block-group atelier-story-item atelier-reveal">
+				<!-- wp:post-featured-image {"isLink":true,"sizeSlug":"atelier-l","className":"atelier-story-item__media"} /-->
+				<!-- wp:group {"className":"atelier-story-item__body","layout":{"type":"default"}} -->
+				<div class="wp-block-group atelier-story-item__body">
+					<!-- wp:atelier/story-meta /-->
+					<!-- wp:post-title {"level":2,"isLink":true,"className":"atelier-story-item__title"} /-->
+					<!-- wp:post-excerpt {"moreText":"Zobacz historię","excerptLength":30} /-->
+				</div>
+				<!-- /wp:group -->
+			</div>
+			<!-- /wp:group -->
+		<!-- /wp:post-template -->
+
+		<!-- wp:query-pagination {"paginationArrow":"arrow","layout":{"type":"flex","justifyContent":"center"}} -->
+			<!-- wp:query-pagination-previous {"label":"Nowsze"} /-->
+			<!-- wp:query-pagination-numbers /-->
+			<!-- wp:query-pagination-next {"label":"Starsze"} /-->
+		<!-- /wp:query-pagination -->
+
+		<!-- wp:query-no-results -->
+			<!-- wp:paragraph {"align":"center"} -->
+			<p class="has-text-align-center">Wkrótce pojawią się tu pierwsze historie.</p>
+			<!-- /wp:paragraph -->
+		<!-- /wp:query-no-results -->
+	</div>
+	<!-- /wp:query -->
+
+	<!-- wp:template-part {"slug":"story-cta","tagName":"section","align":"full"} /-->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"div"} /-->

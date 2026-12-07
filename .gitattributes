@@ -1,0 +1,11 @@
+# Pliki deweloperskie nie trafiają do archiwów ZIP generowanych przez GitHub
+# (z nich korzystają m.in. wtyczki aktualizujące motyw z GitHuba).
+# Ta sama lista wykluczeń jest w tools/build-zip.sh — zmieniaj obie razem.
+/.gitattributes export-ignore
+/.gitignore     export-ignore
+/.github        export-ignore
+/tools          export-ignore
+/CLAUDE.md      export-ignore
+/TODO.md        export-ignore
+/docs/*.md      export-ignore
+# docs/instrukcja-kokpit.html ZOSTAJE w paczce — wyświetla ją kokpit (Ustawienia strony → Instrukcja).

@@ -1,0 +1,17 @@
+/*
+Theme Name: Atelier — Fotografia Ślubna
+Theme URI: https://example.com/atelier
+Author: Atelier
+Description: Ekskluzywny, edytorski motyw blokowy dla fotografa ślubnego. Historie ślubne z masowym dodawaniem zdjęć, filtrowane portfolio, oferta, opinie, FAQ, formularz zapytań z ochroną antyspamową, SEO (Schema.org, Open Graph), zgody cookies (GA4) i pełnoekranowy lightbox. Wszystko edytowalne z kokpitu WordPress.
+Version: 1.9.3
+Requires at least: 6.6
+Tested up to: 7.1
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: atelier
+Tags: full-site-editing, block-patterns, dark, portfolio, photography, one-column, custom-colors, editor-style, translation-ready
+*/
+
+/* Style motywu znajdują się w assets/css/main.css, a ustawienia kolorów i typografii w theme.json
+   (edytowalne w: Wygląd → Edytor → Style). */

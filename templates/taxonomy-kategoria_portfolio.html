@@ -1,0 +1,38 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"atelier-site-header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"atelier-main atelier-archive","layout":{"type":"constrained"}} -->
+<main class="wp-block-group atelier-main atelier-archive">
+	<!-- wp:group {"className":"atelier-page-header","layout":{"type":"constrained","contentSize":"880px"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|50"}}}} -->
+	<div class="wp-block-group atelier-page-header" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--50)">
+		<!-- wp:paragraph {"align":"center","className":"atelier-eyebrow"} -->
+		<p class="has-text-align-center atelier-eyebrow"><a href="/portfolio/">Portfolio</a></p>
+		<!-- /wp:paragraph -->
+		<!-- wp:query-title {"type":"archive","showPrefix":false,"textAlign":"center","fontSize":"display"} /-->
+		<!-- wp:term-description {"textAlign":"center","className":"atelier-lead"} /-->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:query {"queryId":2,"query":{"inherit":true,"perPage":12},"align":"wide","className":"atelier-term-grid"} -->
+	<div class="wp-block-query alignwide atelier-term-grid">
+		<!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
+			<!-- wp:group {"className":"atelier-term-card atelier-reveal","layout":{"type":"default"}} -->
+			<div class="wp-block-group atelier-term-card atelier-reveal">
+				<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/5","sizeSlug":"atelier-m"} /-->
+				<!-- wp:atelier/story-meta /-->
+				<!-- wp:post-title {"level":2,"isLink":true,"fontSize":"large"} /-->
+			</div>
+			<!-- /wp:group -->
+		<!-- /wp:post-template -->
+		<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
+			<!-- wp:query-pagination-previous /-->
+			<!-- wp:query-pagination-numbers /-->
+			<!-- wp:query-pagination-next /-->
+		<!-- /wp:query-pagination -->
+	</div>
+	<!-- /wp:query -->
+
+	<!-- wp:template-part {"slug":"story-cta","tagName":"section","align":"full"} /-->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"div"} /-->

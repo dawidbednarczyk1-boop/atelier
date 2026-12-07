@@ -1,0 +1,46 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"atelier-site-header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"atelier-main atelier-single","layout":{"type":"constrained"}} -->
+<main class="wp-block-group atelier-main atelier-single">
+	<!-- wp:group {"tagName":"article","align":"full","layout":{"type":"constrained"}} -->
+	<article class="wp-block-group alignfull">
+		<!-- wp:group {"className":"atelier-page-header","layout":{"type":"constrained","contentSize":"900px"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|40"}}}} -->
+		<div class="wp-block-group atelier-page-header" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--40)">
+			<!-- wp:group {"className":"atelier-post-card__meta","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"center"}} -->
+			<div class="wp-block-group atelier-post-card__meta">
+				<!-- wp:post-terms {"term":"category"} /-->
+				<!-- wp:post-date /-->
+			</div>
+			<!-- /wp:group -->
+			<!-- wp:post-title {"level":1,"textAlign":"center","fontSize":"xx-large"} /-->
+		</div>
+		<!-- /wp:group -->
+		<!-- wp:post-featured-image {"align":"wide","sizeSlug":"atelier-xl","style":{"spacing":{"margin":{"bottom":"var:preset|spacing|50"}}}} /-->
+		<!-- wp:post-content {"align":"full","className":"atelier-prose","layout":{"type":"constrained"}} /-->
+		<!-- wp:group {"className":"atelier-single__footer","layout":{"type":"constrained"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|50"}}}} -->
+		<div class="wp-block-group atelier-single__footer" style="padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--50)">
+			<!-- wp:post-terms {"term":"post_tag","prefix":"Tagi: "} /-->
+			<!-- wp:post-navigation-link {"type":"previous","label":"Poprzedni wpis","showTitle":true,"linkLabel":true} /-->
+			<!-- wp:post-navigation-link {"label":"Następny wpis","showTitle":true,"linkLabel":true} /-->
+		</div>
+		<!-- /wp:group -->
+	</article>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"bottom":"var:preset|spacing|50"}}},"layout":{"type":"default"}} -->
+	<div class="wp-block-group alignwide" style="padding-bottom:var(--wp--preset--spacing--50)">
+		<!-- wp:paragraph {"className":"atelier-eyebrow"} -->
+		<p class="atelier-eyebrow">Z portfolio</p>
+		<!-- /wp:paragraph -->
+		<!-- wp:heading {"level":2} -->
+		<h2 class="wp-block-heading">Historie ślubne</h2>
+		<!-- /wp:heading -->
+		<!-- wp:atelier/stories {"source":"latest","postType":"historia","count":3,"layout":"row","showExcerpt":false} /-->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:template-part {"slug":"story-cta","tagName":"section","align":"full"} /-->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"div"} /-->
