@@ -40,8 +40,11 @@ Treści demonstracyjne do testów: `php <katalog>/wp.phar --allow-root --path=<k
 2. **Po każdej zmianie:** `tools/check.sh`, potem test w lokalnym WordPressie (strony 200, pusty debug.log,
    zrzut ekranu Playwright na 1440 i 390 px), przy zmianach SEO/szablonów także `tools/audit-crawl.js`.
 3. **Wersja:** podnieś `Version` w `style.css` i `ATELIER_VERSION` w `functions.php`; dopisz wpis w `docs/CURRENT_STATUS.md` (historia wersji).
-4. **Wdrożenie:** dziś ręcznie — `tools/build-zip.sh`, właściciel wgrywa `dist/atelier.zip` przez
-   Wygląd → Motywy → Dodaj nowy → Wyślij motyw → „Zastąp bieżący wgranym”. Szczegóły i otwarte decyzje: `docs/DEPLOYMENT.md`.
+4. **Wdrożenie: Git Updater** (od 1.9.4). Repozytorium `dawidbednarczyk1-boop/atelier` jest **publiczne**; wtyczka
+   na stronie porównuje `Version` w `style.css` na gałęzi `main` z wersją zainstalowaną. **Każde scalenie do `main`
+   z wyższą wersją = aktualizacja dostępna na produkcji** (właściciel klika „Aktualizuj”). Dlatego: podnoś wersję
+   tylko w zmianach gotowych do wdrożenia, a na `main` trafia wyłącznie przetestowany kod (przez PR).
+   Awaryjnie: `tools/build-zip.sh` i ręczne „Zastąp bieżący wgranym”. Szczegóły: `docs/DEPLOYMENT.md`.
 5. **Git:** pracuj na gałęzi i otwieraj Pull Request; nie wypychaj prosto na `main` bez zgody właściciela.
 6. **Sekrety:** nigdy nie zapisuj haseł, tokenów ani kluczy w repozytorium ani w czacie. Klucze (Turnstile, ntfy,
    Telegram, GA4) wpisuje właściciel w kokpicie; dostęp do API strony — przez bezpieczny formularz środowiska (network secret).
@@ -52,6 +55,10 @@ Treści demonstracyjne do testów: `php <katalog>/wp.phar --allow-root --path=<k
    Na żywej stronie treści edytuje się w kokpicie, nie w kodzie.
 9. Nie twórz fikcyjnych opinii klientów ani realizacji; treści demo muszą być wyraźnie oznaczone (`_atelier_demo`).
 10. Animacje respektują `prefers-reduced-motion` — nie usuwaj tego.
+
+## Nie zapisuj w repozytorium
+Repozytorium jest **publiczne**: żadnych haseł, tokenów, danych klientów, treści zapytań, adresów e-mail i telefonów
+właściciela, kopii bazy ani zrzutów kokpitu z danymi osobowymi.
 
 ## Gdzie co jest opisane
 - `docs/PROJECT_OVERVIEW.md` — cel, odbiorcy, zakres, strony.

@@ -9,7 +9,7 @@
   czy włączone są GA4, Turnstile i powiadomienia.
 
 ## Repozytorium
-- GitHub: `dawidbednarczyk1-boop/fotograf_www` (prywatne), gałąź domyślna `main`.
+- GitHub: **`dawidbednarczyk1-boop/atelier`** (od 2026-12-07 **publiczne**; wcześniej `fotograf_www`, prywatne — GitHub przekierowuje starą nazwę), gałąź domyślna `main`.
 - **Katalog główny repozytorium = katalog motywu.** Pliki deweloperskie (`CLAUDE.md`, `TODO.md`, `docs/*.md`,
   `tools/`, `.git*`) są wyłączone z paczek: `.gitattributes` (export-ignore, dla archiwów GitHuba) i `tools/build-zip.sh`.
   `docs/instrukcja-kokpit.html` **jest** częścią motywu i zostaje w paczce.
@@ -22,21 +22,32 @@
    → „Zastąp bieżący wgranym”** → wyczyszczenie cache → kontrola strony (Ctrl+F5).
 Treści, ustawienia (`atelier_settings`) i zmiany z Edytora witryny zostają (są w bazie).
 
-## Wdrożenie automatyczne — OTWARTA DECYZJA
-Właściciel wybrał wstępnie wtyczkę **Git Updater** (aktualizacja motywu z GitHuba przyciskiem w kokpicie).
-Sprawdzone w kodzie Git Updater 15.0.1 (2026-12):
-- motyw musi mieć nagłówek `GitHub Theme URI: https://github.com/<owner>/<repo>` (bez `.git`) — **jeszcze nie dodany**;
-- Git Updater identyfikuje motyw po **nazwie repozytorium** (`slug = repo`, plik `<repo>/style.css`) — repozytorium
-  `fotograf_www` ≠ folder `atelier`, więc trzeba albo **zmienić nazwę repozytorium na `atelier`**, albo zmienić folder
-  motywu (odradzane: WordPress potraktuje to jak nowy motyw i zgubi zmiany z Edytora witryny);
-- repozytorium jest **prywatne** → wymaga zapytań z uwierzytelnieniem (token GitHub w ustawieniach Git Updater),
-  a według README wtyczki po okresie próbnym zapytania uwierzytelnione wymagają **płatnej licencji**.
-Alternatywy bez opłat: (B) GitHub Actions wgrywa motyw przez SFTP/SSH po zatwierdzeniu w `main` — dane serwera
-właściciel wpisuje w *Settings → Secrets and variables → Actions*; (C) obecny ręczny sposób z paczką z `tools/build-zip.sh`.
-Szczegóły i status: `TODO.md`.
+## Wdrożenie przez Git Updater (wybrane 2026-12-07)
+Decyzja właściciela: bez płatnej licencji → repozytorium nazwane `atelier` (= folder motywu) i **publiczne**.
+Sprawdzone w kodzie Git Updater 15.0.1: slug motywu = nazwa repozytorium; domyślna gałąź wtyczki to `master`,
+dlatego `style.css` ma nagłówki:
+```
+GitHub Theme URI: https://github.com/dawidbednarczyk1-boop/atelier
+Primary Branch: main
+```
+Publiczne repozytorium = zapytania do API GitHuba bez uwierzytelnienia (bez licencji; limit API GitHuba dla
+zapytań anonimowych, wtyczka korzysta z pamięci podręcznej).
+
+**Jednorazowa konfiguracja (właściciel):**
+1. Kopia zapasowa strony.
+2. Wgrać ręcznie `atelier.zip` w wersji ≥ 1.9.4 (pierwsza z nagłówkami) — „Zastąp bieżący wgranym”.
+3. Zainstalować wtyczkę Git Updater (nie ma jej w katalogu WordPress.org — plik z https://git-updater.com,
+   Wtyczki → Dodaj nową → Wyślij wtyczkę na serwer) i włączyć.
+4. Bez tokenu GitHub (repozytorium publiczne).
+
+**Każda kolejna aktualizacja:** zmiana na gałęzi → testy → PR → scalenie do `main` z podniesioną wersją →
+w kokpicie pojawia się aktualizacja motywu „Atelier” (Git Updater sprawdza okresowo; w ustawieniach wtyczki można
+wymusić sprawdzenie) → właściciel klika „Aktualizuj”.
+**Status (2026-12-07):** nagłówki dodane w 1.9.4; instalacja wtyczki i pierwsza aktualizacja przez nią **niezweryfikowane**
+(środowisko testowe nie miało pobranej wtyczki ani dostępu do produkcji).
 
 ## Zdalna edycja treści (planowana)
-- Właściciel tworzy użytkownika z rolą **Redaktor** i **Hasło aplikacji** (Profil → Hasła aplikacji).
+- Użytkownik z rolą **Redaktor** istnieje (2026-12-07). Właściciel tworzy dla niego **Hasło aplikacji** (Profil → Hasła aplikacji).
 - Hasło zapisuje się wyłącznie w bezpiecznym formularzu środowiska Claude Code (network secret dla hosta
   `dawidbednarczyk.pl`, Basic auth) — nigdy w czacie ani w repozytorium.
 - Zakres: REST API WordPressa (`/wp-json/wp/v2/pages`, `posts`, `historia`, `sesja`, `usluga`, `opinia`, `pytanie`

@@ -4,10 +4,9 @@ Priorytety: **P1** — wpływa na zlecenia/wizerunek, **P2** — warto, **P3** �
 „Treść” = właściciel robi w kokpicie bez zmian w kodzie.
 
 ## Decyzje do podjęcia z właścicielem
-- [ ] **Sposób wdrażania** (`docs/DEPLOYMENT.md`): Git Updater wymaga (a) nagłówka `GitHub Theme URI`,
-      (b) repozytorium o nazwie `atelier` (obecnie `fotograf_www`), (c) przy prywatnym repo — płatnej licencji po okresie próbnym.
-      Alternatywy: GitHub Actions + SFTP (darmowe, wymaga danych serwera w GitHub Secrets) lub ręczna paczka.
-- [ ] Konto **Redaktor** + Hasło aplikacji do zdalnej edycji treści (właściciel tworzy; hasło tylko w formularzu sekretów środowiska).
+- [x] **Sposób wdrażania:** Git Updater, repozytorium `atelier`, publiczne (2026-12-07). Nagłówki w 1.9.4.
+- [ ] Właściciel: wgrać ręcznie 1.9.4, zainstalować Git Updater, potwierdzić, że widzi motyw „Atelier” (`docs/DEPLOYMENT.md`).
+- [ ] Hasło aplikacji dla istniejącego konta **Redaktor** — zapisać wyłącznie w formularzu sekretów środowiska (host `dawidbednarczyk.pl`), potem przetestować odczyt przez REST.
 - [ ] Informacje o hostingu (PHP/WP, wtyczki, cache, SMTP, kopie, staging) — uzupełnić `docs/DEPLOYMENT.md`.
 
 ## P1
