@@ -48,7 +48,7 @@ Standardowe: `_thumbnail_id` (okładka; ustawiana z pierwszego zdjęcia galerii,
 |---|---|
 | `atelier_settings` | **wszystkie ustawienia motywu** (tablica): dane firmy i kontakt, social media, formularz, SEO/GA4, galerie, animacje, zdjęcia, powiadomienia, partnerzy, cookies. Lista kluczy i wartości domyślnych: `atelier_default_settings()` w `inc/helpers.php`. **Zawiera sekrety** wpisane przez właściciela: `turnstile_secret`, `ntfy_token`, `telegram_token` (jawnym tekstem — standard WP). Nie eksportuj tej opcji publicznie. |
 | `atelier_installed` | wersja przy pierwszej aktywacji (blokuje ponowne tworzenie stron) |
-| `atelier_welcome_dismissed` | ukrycie komunikatu powitalnego |
+| `atelier_welcome_pending` | komunikat powitalny czeka na pokazanie (ustawiane przy pierwszej instalacji, usuwane po pierwszym wyświetleniu; od 1.9.8). Stara opcja `atelier_welcome_dismissed` (do 1.9.7) nie jest już używana |
 | `atelier_layout_backup` | kopia zapasowa narzędzia „Układ strony”: `time`, `options` (show_on_front, page_on_front, page_for_posts, wp_page_for_privacy_policy), `settings`, `pages` (treść + meta szablonu/kreatora), `created`, `nav`. Usuwana po „Przywróć”. |
 | standardowe zmieniane przez motyw | `permalink_structure` (`/%postname%/`, gdy puste), `show_on_front`, `page_on_front`, `page_for_posts`, `wp_page_for_privacy_policy`, `blogdescription` (tylko gdy domyślne) |
 

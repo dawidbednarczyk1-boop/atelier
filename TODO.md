@@ -15,6 +15,7 @@ Priorytety: **P1** — wpływa na zlecenia/wizerunek, **P2** — warto, **P3** �
 - [x] (Kod, 1.9.5) Baner cookies zasłania podtytuł i przycisk ekranu powitalnego przy pierwszej wizycie — przenieść w prawy róg / zmniejszyć.
 - [ ] (Treść) H1 z „fotograf ślubny Koszalin” + jeden prawdziwy fakt na pierwszym ekranie (fakt podaje właściciel).
 - [ ] (Treść) Strona główna: zdjęcia powtarzają się 3×; usunąć jedną z sekcji portfolio („Świeżo z reportażu” lub „Kadry…”) albo zmienić okładki.
+- [x] (Kod, 1.9.8) Baner „Motyw Atelier jest gotowy” w kokpicie pokazywany tylko raz, po pierwszej instalacji (wcześniej wisiał do kliknięcia „Ukryj”).
 
 ## P2
 - [x] (Kod, 1.9.6) Przyklejony przycisk „Zapytaj o termin” na telefonie.

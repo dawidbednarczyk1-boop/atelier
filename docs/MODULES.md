@@ -22,7 +22,7 @@ Kolejność ładowania: `functions.php` (`$atelier_modules`). Każdy plik ma nag
 | `seo.php` | panel SEO, tytuł/opis/robots/canonical/Open Graph/Twitter, JSON-LD (WebSite, LocalBusiness+ProfessionalService, WebPage, ImageGallery, BlogPosting, Service, BreadcrumbList), strona Blog z własnymi polami SEO, filtry sitemapy; wyłącza się przy Yoast/Rank Math/SEOPress/AIOSEO/TSF |
 | `consent.php` | baner zgód (tylko gdy są cookies opcjonalne: GA4, Instagram, skrypty partnerów), shortcode `[atelier_cookie_settings]` |
 | `patterns.php` | kategorie wzorców, `atelier_pattern_content()`, `atelier_demo_img()`, `[atelier_year]` |
-| `activation.php` | pierwsza aktywacja: permalinki, kategorie, strony z wzorców, menu (`wp_navigation`), komunikat powitalny |
+| `activation.php` | pierwsza aktywacja: permalinki, kategorie, strony z wzorców, menu (`wp_navigation`), komunikat powitalny (jednorazowy, tylko po pierwszej instalacji — opcja `atelier_welcome_pending`) |
 | `demo-import.php` | import/usunięcie treści demo (16 obrazów, 4 historie, 5 realizacji, 6 usług, 3 opinie, 6 FAQ, 5 wpisów) |
 | `layout-setup.php` | „Układ strony”: wdrożenie układu Atelier na stronie z istniejącymi treściami (zostaw / wstaw z kopią / nowa strona), wyłączanie kreatorów (Elementor, Divi…), menu, pełne cofnięcie |
 
