@@ -40,4 +40,6 @@ function atelier_demo_img( $n ) {
 }
 
 /* Bieżący rok w stopce: [atelier_year] */
+/* Nazwa marki w stopce: [atelier_brand] (Ustawienia strony → nazwa, a gdy pusta — tytuł witryny) */
+add_shortcode( 'atelier_brand', static fn() => esc_html( (string) ( atelier_option( 'brand_name', '' ) ?: get_bloginfo( 'name' ) ) ) );
 add_shortcode( 'atelier_year', static fn() => esc_html( wp_date( 'Y' ) ) );

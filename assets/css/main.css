@@ -1396,3 +1396,25 @@ html.js .atelier-story-hero.atelier-develop.is-developed .atelier-story-hero__me
 .atelier-qw { opacity: .22; transition: opacity .35s ease; }
 .atelier-qw.is-lit { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .atelier-qw { opacity: 1; transition: none; } }
+
+/* ---------- Poprawki z audytu (1.10.1) ---------- */
+/* Nagłówek na telefonie: nazwa nie nachodzi na menu; przycisk zastępuje przyklejony pasek */
+.atelier-header__brand { flex: 1 1 auto; min-width: 0; }
+.atelier-header .wp-block-site-title { overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+@media (max-width: 699px) {
+	body:has(.atelier-sticky-cta) .atelier-header__cta { display: none; }
+	.atelier-header__nav { flex: 0 0 auto; }
+}
+/* Czytelność tekstu na zdjęciu ekranu powitalnego */
+.atelier-hero__title, .atelier-hero__sub, .atelier-hero__eyebrow { text-shadow: 0 1px 24px rgba(0, 0, 0, .45); }
+@media (max-width: 699px) {
+	.atelier-hero::after { background: linear-gradient(to top, rgba(0, 0, 0, .85) 0%, rgba(0, 0, 0, .45) 55%, rgba(0, 0, 0, .3) 100%), rgba(0, 0, 0, calc(var(--overlay, .35) * .6)); }
+}
+/* Formularz: pola widoczne jako ramki, etykiety ≥ 12,5 px */
+.atelier-form label { font-size: .78rem; }
+.atelier-form :is(input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select) {
+	border: 1px solid var(--a-line); background: rgba(255, 255, 255, .03); padding: var(--field-pad); min-height: 3.1rem;
+}
+.atelier-form textarea { background: rgba(255, 255, 255, .03); }
+.atelier-form select { padding-right: 2.25rem; }
+.atelier-form :is(textarea) { border: 1px solid var(--a-line); padding: var(--field-pad); }

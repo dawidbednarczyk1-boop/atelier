@@ -29,6 +29,7 @@
 | 1.9.7 | Czytelność: drobne napisy (nadtytuły, metryczki, etykiety, stopka) 10,5–11,5 px → 12–13 px; tekst Inter 300 → 400 (theme.json, lead, podtytuł ekranu powitalnego, formularz); rozmiar „Bardzo mały” 0,75 → 0,8 rem |
 | 1.9.8 | Komunikat „Motyw Atelier jest gotowy” w kokpicie: tylko raz, po pierwszej instalacji (nie po aktualizacji ani ponownej aktywacji) |
 | 1.10.0 | Trzy efekty przewijania (domyślnie włączone, wyłączalne w Animacje): „Dzień ślubu w rozdziałach” (nowy blok `atelier/day-chapters`, wstrzykiwany na stronie głównej pod cytatem — bez edycji strony w kokpicie), „wywoływanie” zdjęcia otwierającego historię, cytat rozjaśniany słowo po słowie. Wszystkie szanują `prefers-reduced-motion` |
+| 1.10.1 | Poprawki z audytu wizualnego: nagłówek na telefonie (nazwa nie nachodzi na menu, przycisk w nagłówku zastąpiony przyklejonym paskiem), czytelność tekstu na ekranie powitalnym, widoczne ramki pól formularza, większe etykiety, nazwa marki w stopce z ustawień (`[atelier_brand]`) |
 
 ## Ostatni audyt (wersja 1.9.3, czysta instalacja z treściami demo)
 - Składnia: 40 plików PHP, 4 JS (bez vendor), `theme.json` — bez błędów. `debug.log` motywu pusty.
