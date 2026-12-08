@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ATELIER_VERSION', '1.10.1' );
+define( 'ATELIER_VERSION', '1.10.2' );
 define( 'ATELIER_DIR', get_template_directory() );
 define( 'ATELIER_URI', get_template_directory_uri() );
 
