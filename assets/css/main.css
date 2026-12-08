@@ -1418,3 +1418,19 @@ html.js .atelier-story-hero.atelier-develop.is-developed .atelier-story-hero__me
 .atelier-form textarea { background: rgba(255, 255, 255, .03); }
 .atelier-form select { padding-right: 2.25rem; }
 .atelier-form :is(textarea) { border: 1px solid var(--a-line); padding: var(--field-pad); }
+
+/* ---------- Poprawki z audytu, część 2 (1.10.2) ---------- */
+/* Oferta: karty równej wysokości, cena zawsze w tym samym rzędzie */
+.atelier-services--cards .atelier-service { display: flex; flex-direction: column; }
+.atelier-services--cards .atelier-service__body { flex: 1 1 auto; }
+.atelier-services--cards .atelier-service__excerpt { flex: 1 1 auto; }
+/* Opinie: spokojniejszy cudzysłów, cytat nie rozpycha karty */
+.atelier-testimonial__quote::before { font-size: 4rem; height: 1.75rem; opacity: .8; }
+.atelier-testimonial { gap: 1.5rem; }
+/* Pas „Kadrów” zaczyna się na linii treści, nie przy krawędzi okna */
+.atelier-featured-photos--strip { scroll-padding-inline: var(--a-gutter); }
+/* Cele dotykowe ≥ 44 px (telefony i tablety) */
+@media (pointer: coarse), (max-width: 781px) {
+	.atelier-filter a, .atelier-footer__legal a, .atelier-footer__legal button, .atelier-footer .wp-block-navigation-item__content, .atelier-pagination a, .page-numbers { min-height: 44px; display: inline-flex; align-items: center; }
+	.atelier-hero__dots button { min-width: 44px; min-height: 44px; }
+}
