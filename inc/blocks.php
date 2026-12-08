@@ -133,6 +133,14 @@ function atelier_block_definitions() {
 				'layout' => array( 'type' => 'select', 'label' => __( 'Układ', 'atelier' ), 'options' => array( 'masonry' => 'Masonry', 'strip' => __( 'Przewijany pas', 'atelier' ) ), 'default' => 'masonry' ),
 			),
 		),
+		'day-chapters'    => array(
+			'title'       => __( 'Dzień ślubu w rozdziałach', 'atelier' ),
+			'description' => __( 'Pełnoekranowe zdjęcia, z których każde kolejne odsłania się od dołu: poranek, ceremonia, wesele… Zdjęcia: wyróżnione kadry (★) z galerii.', 'atelier' ),
+			'icon'        => 'images-alt2',
+			'controls'    => array(
+				'chapters' => array( 'type' => 'textarea', 'label' => __( 'Rozdziały (jeden w wierszu: Tytuł | krótki opis)', 'atelier' ), 'default' => "Poranek | Przygotowania, nerwy i śmiech — zanim zacznie się dzień.\nCeremonia | Ślubowanie, łzy wzruszenia i pierwsze spojrzenia.\nWesele | Taniec, toasty i emocje, których nie da się zaplanować.\nWieczór | Ostatnie światło dnia i spokojne kadry we dwoje." ),
+			),
+		),
 		'contact-links'   => array(
 			'title'       => __( 'Przyciski kontaktu i social media', 'atelier' ),
 			'description' => __( 'Instagram, Facebook, e-mail i telefon z Ustawień strony.', 'atelier' ),

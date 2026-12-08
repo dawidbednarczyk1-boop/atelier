@@ -46,6 +46,9 @@ function atelier_motion_settings_fields() {
 			),
 		),
 		'reveal_intensity' => array( 'select', __( 'Siła efektu', 'atelier' ), '', array( 'subtle' => __( 'Subtelna', 'atelier' ), 'normal' => __( 'Wyraźna', 'atelier' ), 'strong' => __( 'Mocna', 'atelier' ) ) ),
+		'day_chapters'     => array( 'checkbox', __( 'Strona główna: „Dzień ślubu w rozdziałach”', 'atelier' ), __( 'Pod zdjęciem z cytatem pojawiają się pełnoekranowe zdjęcia odsłaniane kolejno przy przewijaniu (wyróżnione kadry ★). Pokazuje się tylko, gdy na stronie nie ma już tego bloku i są co najmniej 3 zdjęcia. Blok można też wstawić ręcznie.', 'atelier' ) ),
+		'quote_words'      => array( 'checkbox', __( 'Cytat rozjaśnia się słowo po słowie przy przewijaniu', 'atelier' ) ),
+		'photo_develop'    => array( 'checkbox', __( 'Zdjęcie otwierające historię „wywołuje się” jak odbitka', 'atelier' ), __( 'Raz, przy wejściu na stronę historii: z szarości, od cieni, do pełnego koloru.', 'atelier' ) ),
 		'heading_words'    => array( 'checkbox', __( 'Nagłówki pojawiają się słowo po słowie', 'atelier' ) ),
 		'parallax'         => array( 'checkbox', __( 'Paralaksa zdjęcia otwierającego historię', 'atelier' ), __( 'Duże zdjęcie na górze każdej historii ślubnej przesuwa się wolniej niż strona.', 'atelier' ) ),
 		'smooth_scroll'    => array( 'checkbox', __( 'Płynne przewijanie z bezwładnością', 'atelier' ), __( 'Kółko myszy przewija stronę miękko, „z rozpędem”. Działa na komputerach; na telefonach przewijanie zostaje systemowe (tak jest najwygodniej).', 'atelier' ) ),
@@ -81,6 +84,8 @@ add_action(
 			'smooth'   => (int) atelier_option( 'smooth_scroll', 0 ),
 			'hero'     => atelier_option( 'hero_scroll', 'curtain' ),
 			'window'   => (int) atelier_option( 'cover_window', 1 ),
+			'quoteWords' => (int) atelier_option( 'quote_words', 1 ),
+			'develop'  => (int) atelier_option( 'photo_develop', 1 ),
 			'admin'    => current_user_can( 'manage_options' ) ? 1 : 0,
 		);
 		if ( $cfg['smooth'] ) {
@@ -92,4 +97,35 @@ add_action(
 		wp_add_inline_script( 'atelier', 'window.atelierMotion=' . wp_json_encode( $cfg ) . ';', 'before' );
 	},
 	20
+);
+
+
+/**
+ * Wstrzyknięcie „Dnia ślubu w rozdziałach” na stronę główną, pod zdjęciem z cytatem
+ * (treść strony zapisana w bazie nie wymaga ręcznej edycji).
+ */
+add_filter(
+	'render_block',
+	static function ( $html, $block ) {
+		static $done = false;
+		if ( $done || ! is_front_page() || is_admin() || ! (int) atelier_option( 'day_chapters', 1 ) ) {
+			return $html;
+		}
+		if ( 'core/cover' !== ( $block['blockName'] ?? '' ) || false === strpos( (string) ( $block['attrs']['className'] ?? '' ), 'atelier-quote-cover' ) ) {
+			return $html;
+		}
+		$post = get_post();
+		if ( $post && has_block( 'atelier/day-chapters', $post ) ) {
+			return $html;
+		}
+		$def = atelier_block_definitions()['day-chapters']['controls']['chapters']['default'];
+		$out = atelier_render_day_chapters( array( 'chapters' => $def ) );
+		if ( '' === $out ) {
+			return $html;
+		}
+		$done = true;
+		return $html . '<div class="atelier-block atelier-block--day-chapters alignfull">' . $out . '</div>';
+	},
+	10,
+	2
 );

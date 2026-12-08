@@ -494,6 +494,45 @@ function atelier_render_featured_photos( $a ) {
 }
 
 /**
+ * Dzień ślubu w rozdziałach: pełnoekranowe zdjęcia odsłaniane kolejno przy przewijaniu.
+ *
+ * @param array $a Atrybuty.
+ */
+function atelier_render_day_chapters( $a ) {
+	$rows = array_values( array_filter( array_map( 'trim', explode( "\n", (string) $a['chapters'] ) ) ) );
+	$rows = array_slice( $rows, 0, 5 );
+	$ids  = array();
+	foreach ( atelier_featured_photos( 20 ) as $ph ) {
+		$ids[ $ph['id'] ] = $ph['id'];
+	}
+	if ( count( $ids ) < 3 ) {
+		foreach ( atelier_query_stories( array( 'source' => 'latest', 'postType' => 'all', 'count' => 6 ) ) as $p ) {
+			$c = atelier_cover_id( $p->ID );
+			if ( $c ) {
+				$ids[ $c ] = $c;
+			}
+		}
+	}
+	$ids = array_values( $ids );
+	$n   = min( count( $rows ), count( $ids ) );
+	if ( $n < 3 ) {
+		return '';
+	}
+	$html = '<section class="atelier-chapters" aria-label="' . esc_attr__( 'Dzień ślubu w rozdziałach', 'atelier' ) . '" style="--n:' . (int) $n . '"><div class="atelier-chapters__stage">';
+	for ( $i = 0; $i < $n; $i++ ) {
+		$parts = array_map( 'trim', explode( '|', $rows[ $i ], 2 ) );
+		$html .= '<figure class="atelier-chapter' . ( 0 === $i ? ' is-first' : '' ) . '" style="--i:' . (int) $i . '">';
+		$html .= wp_get_attachment_image( $ids[ $i ], 'atelier-xl', false, array( 'sizes' => '100vw', 'loading' => 'lazy', 'decoding' => 'async', 'alt' => atelier_image_alt( $ids[ $i ], '' ) ) );
+		$html .= '<div class="atelier-chapter__panel"><p class="atelier-chapter__no" aria-hidden="true">' . esc_html( str_pad( (string) ( $i + 1 ), 2, '0', STR_PAD_LEFT ) ) . '</p><h3 class="atelier-chapter__title">' . esc_html( $parts[0] ) . '</h3>';
+		if ( ! empty( $parts[1] ) ) {
+			$html .= '<p class="atelier-chapter__text">' . esc_html( $parts[1] ) . '</p>';
+		}
+		$html .= '</div></figure>';
+	}
+	return $html . '</div></section>';
+}
+
+/**
  * Przyciski kontaktowe.
  *
  * @param array $a Atrybuty.
