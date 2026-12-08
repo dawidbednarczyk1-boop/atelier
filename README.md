@@ -319,3 +319,7 @@ to również obrazy demonstracyjne z motywu — kliknij blok w edytorze i wybier
 - [ ] GA4 (jeśli używasz) — sprawdź baner zgód
 - [ ] Ustawienia → Czytanie: „Proś wyszukiwarki o nieindeksowanie” **odznaczone**
 - [ ] Wtyczka cache i kopii zapasowych
+
+
+## Efekty przy przewijaniu (od wersji 1.10)
+Na stronie głównej, pod zdjęciem z cytatem, pojawia się sekcja **„Dzień ślubu w rozdziałach”** (zdjęcia z Twoich wyróżnionych kadrów ★ odsłaniane jedno po drugim). Cytat rozjaśnia się słowo po słowie, a zdjęcie otwierające historię „wywołuje się” jak odbitka. Wszystko włączysz lub wyłączysz w **Ustawienia strony → Animacje**. Osoby z włączonym ograniczeniem ruchu w systemie widzą wszystko od razu, bez animacji.

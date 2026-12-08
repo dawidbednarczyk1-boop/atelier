@@ -612,6 +612,75 @@
 		} );
 	}
 
+	/* ---------- Dzień ślubu w rozdziałach ---------- */
+	function initChapters() {
+		var sec = $( '.atelier-chapters' );
+		if ( ! sec || reduceMotion || ! window.requestAnimationFrame ) return;
+		var figs = $$( '.atelier-chapter', sec );
+		if ( figs.length < 2 ) return;
+		sec.classList.add( 'is-pinned' );
+		var ticking = false;
+		function update() {
+			ticking = false;
+			var r = sec.getBoundingClientRect();
+			var total = r.height - window.innerHeight;
+			var p = total > 0 ? Math.min( 1, Math.max( 0, -r.top / total ) ) : 0;
+			var pos = p * ( figs.length - 1 );
+			figs.forEach( function ( f, i ) {
+				if ( i === 0 ) { f.classList.toggle( 'is-on', pos < 0.5 ); return; }
+				var local = Math.min( 1, Math.max( 0, pos - ( i - 1 ) ) );
+				f.style.setProperty( '--clip', ( ( 1 - local ) * 100 ).toFixed( 2 ) + '%' );
+				f.classList.toggle( 'is-on', pos >= i - 0.5 && pos < i + 0.5 );
+			} );
+		}
+		function onScroll() { if ( ! ticking ) { ticking = true; window.requestAnimationFrame( update ); } }
+		window.addEventListener( 'scroll', onScroll, { passive: true } );
+		window.addEventListener( 'resize', onScroll );
+		update();
+	}
+
+	/* ---------- Zdjęcie „wywołuje się” jak odbitka ---------- */
+	function initDevelop() {
+		var motion = window.atelierMotion || {};
+		var hero = $( '.atelier-story-hero:not(.is-plain)' );
+		if ( ! hero || ! motion.develop || reduceMotion ) return;
+		hero.classList.add( 'atelier-develop' );
+		window.setTimeout( function () { hero.classList.add( 'is-developed' ); }, 250 );
+	}
+
+	/* ---------- Cytat rozjaśnia się słowo po słowie ---------- */
+	function initQuoteWords() {
+		var motion = window.atelierMotion || {};
+		var q = $( '.atelier-quote-cover .wp-block-pullquote p' );
+		if ( ! q || ! motion.quoteWords || reduceMotion || q.querySelector( '.atelier-qw' ) ) return;
+		var words = q.textContent.trim().split( /\s+/ );
+		q.setAttribute( 'aria-label', q.textContent.trim() );
+		q.textContent = '';
+		var spans = words.map( function ( w, i ) {
+			var s = document.createElement( 'span' );
+			s.className = 'atelier-qw';
+			s.setAttribute( 'aria-hidden', 'true' );
+			s.textContent = w;
+			q.appendChild( s );
+			if ( i < words.length - 1 ) q.appendChild( document.createTextNode( ' ' ) );
+			return s;
+		} );
+		var cover = q.closest( '.atelier-quote-cover' );
+		var ticking = false;
+		function update() {
+			ticking = false;
+			var r = cover.getBoundingClientRect();
+			var vh = window.innerHeight;
+			var p = Math.min( 1, Math.max( 0, ( vh - r.top - vh * 0.15 ) / ( r.height * 0.5 + vh * 0.2 ) ) );
+			var lit = Math.round( p * spans.length );
+			spans.forEach( function ( s, i ) { s.classList.toggle( 'is-lit', i < lit ); } );
+		}
+		function onScroll() { if ( ! ticking ) { ticking = true; window.requestAnimationFrame( update ); } }
+		window.addEventListener( 'scroll', onScroll, { passive: true } );
+		window.addEventListener( 'resize', onScroll );
+		update();
+	}
+
 	function boot() {
 		initSmooth();
 		initHeader();
@@ -626,6 +695,9 @@
 		initForms();
 		initConsent();
 		initStickyCta();
+		initChapters();
+		initDevelop();
+		initQuoteWords();
 		initToTop();
 		initProtect();
 	}

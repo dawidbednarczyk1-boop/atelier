@@ -13,7 +13,7 @@ Kolejność ładowania: `functions.php` (`$atelier_modules`). Każdy plik ma nag
 | `image-tools.php` | „Ostrość miniatur” (skalowanie atrybutu `sizes`, wyłączenie `sizes=auto`), diagnostyka serwera (GD/Imagick, WebP/AVIF), „Odśwież miniatury” (AJAX, partiami, usuwa stare pliki rozmiarów) |
 | `gallery-render.php` | render galerii: algorytm układu edytorskiego (`atelier_gallery_rows`), masonry, rzędy, siatka, kolaż, kolumna, taśma filmowa, pokaz slajdów; `atelier_gallery_figure()` (srcset, lazy, link do lightboxa); okładka realizacji; wyróżnione zdjęcia |
 | `blocks.php` | definicje 17 bloków `atelier/*` (atrybuty + kontrolki panelu, grupowane w panele), rejestracja, kategoria „Atelier — fotografia”, style bloków rdzenia (`atelier-solid`, `atelier-cta`, `atelier-text`, `atelier-frame`, `atelier-reveal`, `atelier-eyebrow`) |
-| `block-render.php` | render bloków: hero, stories, portfolio, services, testimonials, faq (+ FAQPage), featured-photos, contact-links, instagram, story-header, story-gallery, story-nav, related, service-details, story-meta |
+| `block-render.php` | render bloków: hero, stories, portfolio, services, testimonials, faq (+ FAQPage), featured-photos, day-chapters, contact-links, instagram, story-header, story-gallery, story-nav, related, service-details, story-meta |
 | `settings.php` | menu „Ustawienia strony” (zakładki: Firma i kontakt, Social media, Formularz, SEO i analityka, Galerie, Animacje, Zdjęcia i wydajność, Powiadomienia, Partnerzy i odznaki, Cookies i prywatność, Układ strony, Treści demonstracyjne) + strona „Instrukcja”; zapis zakładki scala się z resztą ustawień |
 | `contact-form.php` | formularz (blok `contact-form`), walidacja, antyspam (honeypot `website`, token JS ≥ 4 s, limit 5/h/IP, limit linków, opcjonalnie Turnstile), e-mail do właściciela (Reply-To klienta), autoodpowiedź, zapis w „Zapytaniach”, REST + fallback admin-post, cron czyszczący, eksport/usuwanie danych osobowych |
 | `motion.php` | zakładka „Animacje”: styl pojawiania się, siła, nagłówki słowo po słowie, paralaksa, płynne przewijanie (Lenis), przewijanie ekranu powitalnego (kurtyna/rozmycie/paralaksa/brak), „okno” dla dużych zdjęć; klasy na `<body>` i `window.atelierMotion` |
@@ -28,7 +28,7 @@ Kolejność ładowania: `functions.php` (`$atelier_modules`). Każdy plik ma nag
 
 ## Bloki `atelier/*`
 Sekcje: `hero` (pokaz zdjęć: przejścia, Ken Burns, wysokość, przyciemnienie, wskaźnik, strzałki), `stories`, `portfolio`,
-`services`, `testimonials`, `faq`, `contact-form`, `featured-photos`, `contact-links`, `instagram`, `partner-badges`.
+`services`, `testimonials`, `faq`, `contact-form`, `featured-photos`, `day-chapters`, `contact-links`, `instagram`, `partner-badges`.
 Do szablonów (kontekst `postId`): `story-header`, `story-gallery`, `story-nav`, `related`, `service-details`, `story-meta`.
 W edytorze wszystkie rejestruje `assets/editor/blocks.js` (jeden generyczny `registerBlockType` na podstawie `window.atelierBlocks`).
 
@@ -44,3 +44,7 @@ W edytorze wszystkie rejestruje `assets/editor/blocks.js` (jeden generyczny `reg
 `story-cta`, nawigacja, powiązane), `archive-historia`, `taxonomy-kategoria_portfolio`, `single-usluga`, `home`
 (blog), `single`, `page`, `page-wide`, `page-cover`, `archive`, `search`, `index`, `404`.
 `parts/`: `header` (logo/nazwa, nawigacja, przycisk CTA), `footer` (kontakt, menu, social, prawne), `story-cta`.
+
+## Efekty przewijania (1.10.0)
+- `atelier/day-chapters` (render w `block-render.php`, wstrzyknięcie w `motion.php` przez `render_block` pod blokiem `atelier-quote-cover` na stronie głównej, gdy opcja `day_chapters` włączona i blok nie jest ręcznie na stronie). Zdjęcia: wyróżnione kadry ★, a gdy ich brak — okładki historii; min. 3. JS `initChapters` (przypięty ekran, kolejne zdjęcia odsłaniane od dołu); bez JS / reduced motion: zdjęcia jedno pod drugim (2 kolumny na desktopie).
+- Opcje `quote_words` (JS `initQuoteWords`) i `photo_develop` (JS `initDevelop`, filtr szarości → kolor 1,6 s) — Ustawienia strony → Animacje.

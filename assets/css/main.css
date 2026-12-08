@@ -1367,3 +1367,32 @@ body.atelier-cover-window .atelier-main .wp-block-cover.alignfull > .wp-block-co
 
 .wp-block-cover > .wp-block-cover__background { pointer-events: none; }
 .wp-block-cover > .wp-block-cover__inner-container { position: relative; z-index: 2; }
+
+/* ---------- Dzień ślubu w rozdziałach (1.10.0) ---------- */
+.atelier-chapters { position: relative; background: #0c0c0c; color: #fff; }
+.atelier-chapters__stage { display: grid; gap: 0; }
+.atelier-chapter { position: relative; margin: 0; min-height: 80svh; overflow: hidden; }
+.atelier-chapter > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.atelier-chapter::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .7), rgba(0, 0, 0, 0) 55%); pointer-events: none; }
+.atelier-chapter__panel { position: absolute; z-index: 2; left: var(--a-gutter); bottom: clamp(2rem, 8vh, 5rem); max-width: 26rem; }
+.atelier-chapter__no { font-size: .8rem; letter-spacing: .24em; color: #c9b18a; margin: 0 0 .5rem; }
+.atelier-chapter__title { font-family: var(--wp--preset--font-family--serif, serif); font-weight: 300; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1; margin: 0 0 .75rem; color: #fff; }
+.atelier-chapter__text { margin: 0; font-size: 1rem; line-height: 1.55; color: rgba(255, 255, 255, .88); }
+/* Tryb przypięty (JS, bez ograniczenia ruchu): kolejne zdjęcia odsłaniane od dołu */
+.atelier-chapters.is-pinned { height: calc(var(--n) * 85svh); }
+.atelier-chapters.is-pinned .atelier-chapters__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: block; }
+.atelier-chapters.is-pinned .atelier-chapter { position: absolute; inset: 0; min-height: 0; clip-path: inset(var(--clip, 100%) 0 0 0); }
+.atelier-chapters.is-pinned .atelier-chapter.is-first { clip-path: none; }
+.atelier-chapters.is-pinned .atelier-chapter__panel { transition: opacity .5s ease, transform .5s ease; opacity: 0; transform: translateY(14px); }
+.atelier-chapters.is-pinned .atelier-chapter.is-on .atelier-chapter__panel { opacity: 1; transform: none; }
+@media (min-width: 900px) { .atelier-chapters:not(.is-pinned) .atelier-chapters__stage { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- Wywoływanie zdjęcia (1.10.0) ---------- */
+html.js .atelier-story-hero.atelier-develop:not(.is-developed) .atelier-story-hero__media img { filter: grayscale(1) brightness(.35) contrast(1.15); }
+html.js .atelier-story-hero.atelier-develop .atelier-story-hero__media img { transition: filter 1.6s cubic-bezier(.4, 0, .2, 1); }
+html.js .atelier-story-hero.atelier-develop.is-developed .atelier-story-hero__media img { filter: none; }
+
+/* ---------- Cytat słowo po słowie (1.10.0) ---------- */
+.atelier-qw { opacity: .22; transition: opacity .35s ease; }
+.atelier-qw.is-lit { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .atelier-qw { opacity: 1; transition: none; } }
