@@ -9,7 +9,7 @@ while IFS= read -r f; do
 done < <(find "$THEME" -name '*.php')
 while IFS= read -r f; do
   node --check "$f" 2>&1 || fail=1
-done < <(find "$THEME/assets" -name '*.js' ! -path '*/vendor/*')
+done < <(find "$THEME/assets" "$THEME/plugins" -name '*.js' ! -path '*/vendor/*' 2>/dev/null)
 python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$THEME/theme.json" || fail=1
-echo "PHP: $(find "$THEME" -name '*.php' | wc -l) plików, JS: $(find "$THEME/assets" -name '*.js' ! -path '*/vendor/*' | wc -l) plików, theme.json sprawdzony."
+echo "PHP: $(find "$THEME" -name '*.php' | wc -l) plików, JS: $(find "$THEME/assets" "$THEME/plugins" -name '*.js' ! -path '*/vendor/*' 2>/dev/null | wc -l) plików, theme.json sprawdzony."
 [ $fail -eq 0 ] && echo "OK — brak błędów składni." || { echo "BŁĘDY — patrz wyżej."; exit 1; }

@@ -5,6 +5,8 @@
 /.gitignore     export-ignore
 /.github        export-ignore
 /tools          export-ignore
+# Wtyczki (np. Galerie Klientów) instaluje się osobno — nie mogą trafić do folderu motywu.
+/plugins        export-ignore
 /CLAUDE.md      export-ignore
 /TODO.md        export-ignore
 /docs/*.md      export-ignore
