@@ -23,6 +23,9 @@ Szczegóły są w `docs/` — zacznij od `docs/CURRENT_STATUS.md`.
 - `README.md` — **instrukcja dla właściciela strony** (po polsku, nietechniczna). Aktualizuj ją przy zmianach funkcji.
 - `docs/instrukcja-kokpit.html` — instrukcja wyświetlana w kokpicie (Ustawienia strony → Instrukcja). Część motywu!
 - `docs/*.md`, `CLAUDE.md`, `TODO.md`, `tools/` — dokumentacja i narzędzia deweloperskie (nie trafiają do paczki).
+- `plugins/galerie-klientow/` — **osobna wtyczka** „Galerie Klientów” (prywatne galerie z Google Drive). NIE jest częścią
+  motywu: wyłączona z paczki motywu i z archiwów GitHuba (`.gitattributes`), instalowana z `dist/galerie-klientow.zip`.
+  Opis: `docs/GALERIE-KLIENTOW.md` i `plugins/galerie-klientow/README.md`.
 
 ## Komendy
 ```bash
@@ -31,6 +34,7 @@ bash tools/dev-setup.sh /tmp/wp-atelier 8080   # lokalny WordPress + SQLite + te
 php -S 127.0.0.1:8080 -t /tmp/wp-atelier/site /tmp/wp-atelier/router.php       # serwer testowy
 BASE=http://localhost:8080 node tools/audit-crawl.js   # audyt SEO/linków/błędów JS całej strony (wymaga playwright)
 bash tools/build-zip.sh                    # paczka do wgrania: dist/atelier.zip (folder atelier/)
+bash tools/build-plugin-zip.sh             # paczka wtyczki: dist/galerie-klientow.zip
 ```
 Testowy kokpit: `admin` / `admin` — tylko lokalnie. Log błędów: `<katalog>/site/wp-content/debug.log`.
 Treści demonstracyjne do testów: `php <katalog>/wp.phar --allow-root --path=<katalog>/site eval 'wp_set_current_user(1); atelier_demo_import();'`.

@@ -9,7 +9,7 @@ TMP="$(mktemp -d)"
 mkdir -p "$TMP/atelier" "$ROOT/dist"
 tar -C "$ROOT" \
   --exclude=./.git --exclude=./.github --exclude=./.gitignore --exclude=./.gitattributes \
-  --exclude=./tools --exclude=./dist --exclude=./CLAUDE.md --exclude=./TODO.md \
+  --exclude=./tools --exclude=./plugins --exclude=./dist --exclude=./CLAUDE.md --exclude=./TODO.md \
   --exclude='./docs/*.md' --exclude=./node_modules --exclude=./.taste-skill \
   -cf - . | tar -C "$TMP/atelier" -xf -
 rm -f "$ROOT/dist/atelier.zip"
